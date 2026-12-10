@@ -160,6 +160,12 @@ pre code { background: none; border: none; padding: 0; }
 
 .btn.ghost:hover { border-color: var(--pink); color: #fff; }
 
+.note {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+
 .badges {
   display: flex;
   gap: 8px;

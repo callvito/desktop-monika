@@ -4,6 +4,8 @@ Landing page for **Monika Assistant** — a desktop AI companion in Doki Doki Li
 
 Live site: https://callvito.github.io/desktop-monika/
 
+Download: [Monika-Portable.zip](https://github.com/callvito/desktop-monika/releases/latest/download/Monika-Portable.zip) — Windows 10/11, about 133 MB. Unpack and run `start.vbs` or `Monika.exe`. Bring your own OpenAI-compatible API key.
+
 This repository contains only the public landing page (HTML/CSS/JS and screenshots).
 The application source code is not published.
 
