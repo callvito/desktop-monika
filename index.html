@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monika Assistant — AI-компаньон на рабочем столе</title>
+<meta name="description" content="AI-компаньон в стиле Doki Doki Literature Club: четыре персонажа, прозрачное окно, эмоции, память, зрение экрана и управление компьютером.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="img/solo.png">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#top">
+    <span class="logo-mark">M</span>
+    <span>Monika Assistant</span>
+  </a>
+  <nav class="top-nav">
+    <a href="#features" data-i18n="nav.features">Возможности</a>
+    <a href="#gallery" data-i18n="nav.gallery">Скриншоты</a>
+    <a href="#install" data-i18n="nav.install">Установка</a>
+    <a href="https://github.com/callvito/monika-assistant" target="_blank" rel="noopener">GitHub</a>
+    <button id="lang" class="lang" type="button" aria-label="Switch language">EN</button>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-text">
+      <p class="eyebrow" data-i18n="hero.eyebrow">Персональный AI-компаньон</p>
+      <h1 data-i18n="hero.title">Моника живёт на рабочем столе</h1>
+      <p class="lead" data-i18n="hero.lead">Прозрачное окно поверх всех, эмоции, память о тебе и управление компьютером. Четыре персонажа в стиле Doki Doki Literature Club, но с настоящей моделью внутри.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/callvito/monika-assistant" target="_blank" rel="noopener" data-i18n="hero.cta">Открыть на GitHub</a>
+        <a class="btn ghost" href="#install" data-i18n="hero.install">Как установить</a>
+      </div>
+      <ul class="badges">
+        <li>Electron</li>
+        <li>OpenAI-compatible API</li>
+        <li>Windows</li>
+      </ul>
+    </div>
+    <div class="hero-shot">
+      <img src="img/solo.png" alt="Monika Assistant" width="420" height="760">
+    </div>
+  </section>
+
+  <section id="features" class="section">
+    <h2 data-i18n="features.title">Что умеет</h2>
+    <div class="grid">
+      <article class="card">
+        <h3 data-i18n="f1.t">Диалог как в игре</h3>
+        <p data-i18n="f1.d">Розовое окно с плашкой имени, печать по буквам, звуковые блипы. Клик дописывает текст сразу, высота окна не прыгает.</p>
+      </article>
+      <article class="card">
+        <h3 data-i18n="f2.t">Четыре персонажа</h3>
+        <p data-i18n="f2.d">Monika, Sayori, Yuri, Natsuki. Переключение в настройках или словом «позови Юри». Рост соблюдён: Юри 165, Моника 162, Сайори 155, Нацуки 150.</p>
+      </article>
+      <article class="card">
+        <h3 data-i18n="f3.t">Память и настроение</h3>
+        <p data-i18n="f3.d">У каждой своя история, настроение и факты о тебе. Факты можно править вручную, настроение влияет на спрайт и приветствие.</p>
+      </article>
+      <article class="card">
+        <h3 data-i18n="f4.t">Видит экран</h3>
+        <p data-i18n="f4.d">«Посмотри, как тебе этот скин» — снимет экран и ответит по картинке. Своё окно в кадр не попадает, картинки из интернета не путает с собой.</p>
+      </article>
+      <article class="card">
+        <h3 data-i18n="f5.t">Кликает по экрану</h3>
+        <p data-i18n="f5.d">«Кликни по этому видео», «введи в поиск…» — находит элемент на скриншоте, кликает и печатает. Ctrl+Alt+X останавливает.</p>
+      </article>
+      <article class="card">
+        <h3 data-i18n="f6.t">Управляет компьютером</h3>
+        <p data-i18n="f6.d">Запуск любых программ, сайты, папки, медиа и громкость, окна, поиск файлов, установка через winget.</p>
+      </article>
+      <article class="card">
+        <h3 data-i18n="f7.t">Напоминания и тихое время</h3>
+        <p data-i18n="f7.d">«Напомни через 20 минут» — уведомление в трее. Ночью и в полноэкранных играх сама не окликает.</p>
+      </article>
+      <article class="card">
+        <h3 data-i18n="f8.t">Виджеты</h3>
+        <p data-i18n="f8.d">Часы, погода, настроение и текущий трек в углу. Каждый отключается в настройках.</p>
+      </article>
+      <article class="card">
+        <h3 data-i18n="f9.t">Голос и буфер</h3>
+        <p data-i18n="f9.d">Голосовой ввод через Whisper-совместимый API. Ctrl+Alt+C объяснит или переведёт скопированный текст.</p>
+      </article>
+      <article class="card">
+        <h3 data-i18n="f10.t">Компания и подарки</h3>
+        <p data-i18n="f10.d">«Позови Юри и Нацуки» — обе рядом и отвечают по очереди. Подарки меняют настроение, стихи получают оценку.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="gallery" class="section">
+    <h2 data-i18n="gallery.title">Скриншоты</h2>
+    <div class="gallery">
+      <figure class="shot">
+        <img src="img/group.png" alt="Group chat" width="420" height="760" loading="lazy">
+        <figcaption data-i18n="gallery.group">Компания: Юри и Нацуки отвечают вместе с Моникой</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="img/settings.png" alt="Settings" width="420" height="760" loading="lazy">
+        <figcaption data-i18n="gallery.settings">Настройки: провайдер, персонаж, тон, тихое время, факты</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="install" class="section">
+    <h2 data-i18n="install.title">Установка</h2>
+    <ol class="steps">
+      <li>
+        <h3 data-i18n="i1.t">Node.js 18+</h3>
+        <p data-i18n="i1.d">Проверь: <code>node --version</code></p>
+      </li>
+      <li>
+        <h3 data-i18n="i2.t">Зависимости</h3>
+        <pre><code>cd Monika
+npm install</code></pre>
+      </li>
+      <li>
+        <h3 data-i18n="i3.t">Запуск</h3>
+        <p data-i18n="i3.d">Двойной клик <code>start.vbs</code> — тихо, без консоли.</p>
+      </li>
+      <li>
+        <h3 data-i18n="i4.t">API-ключ</h3>
+        <p data-i18n="i4.d">⚙ → провайдер (OpenCode Go, DeepSeek, Ollama) → ключ → «Сохранить».</p>
+      </li>
+    </ol>
+  </section>
+</main>
+
+<footer class="foot">
+  <p data-i18n="foot.note">Фан-проект. Doki Doki Literature Club и спрайты — собственность Team Salvato. Только личное некоммерческое использование.</p>
+  <p><a href="https://github.com/callvito/monika-assistant" target="_blank" rel="noopener">github.com/callvito/monika-assistant</a></p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
