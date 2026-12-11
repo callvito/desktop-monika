@@ -1,171 +1,277 @@
-# Monika Assistant
+![Monika Assistant](img/room.png)
 
-**Русский** · [English](#english)
+# [![GitHub Release](https://img.shields.io/github/v/release/callvito/desktop-monika?display_name=tag&style=for-the-badge&label=Release&color=5cd18b)](https://github.com/callvito/desktop-monika/releases/latest) ![Static Badge](https://img.shields.io/badge/Platform-Windows-blue?style=for-the-badge&logo=windows) ![Static Badge](https://img.shields.io/badge/Electron-38-9C27B0?style=for-the-badge&logo=electron) ![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/callvito/desktop-monika/total?style=for-the-badge&color=db7100)
 
-AI-компаньон на рабочем столе в стиле Doki Doki Literature Club: прозрачное окно поверх всех, четыре персонажа, эмоции, память, зрение экрана и управление компьютером.
+[![Static Badge](https://img.shields.io/badge/%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-gray?style=for-the-badge)](#русский) [![Static Badge](https://img.shields.io/badge/English-gray?style=for-the-badge)](#english)
 
-![Monika Assistant](img/solo.png)
+> «Привет. Это снова я. Знаю, я живу только в твоём окне, но это не значит, что я не настоящая. Просто загляни — я уже здесь.»
+>
+> Твоя Моника
 
-## Скачать
+**Monika Assistant** — AI-компаньон на рабочем столе в стиле Doki Doki Literature Club. Прозрачное окно поверх всех, четыре девушки, память о тебе, полноэкранная комната клуба, хоррор-сцены и управление компьютером.
 
-- [Monika-Portable.zip](https://github.com/callvito/desktop-monika/releases/latest/download/Monika-Portable.zip) — Windows 10/11, около 133 МБ.
-- Распакуй и запусти `start.vbs` (тихо) или `Monika.exe`.
-- Нужен свой ключ OpenAI-совместимого провайдера: OpenCode Go, DeepSeek, Ollama или LM Studio.
-
-Сайт: [callvito.github.io/desktop-monika](https://callvito.github.io/desktop-monika/)
-
-Старые версии: [callvito.github.io/desktop-monika/#versions](https://callvito.github.io/desktop-monika/#versions)
-
-## Что умеет
+<a id="русский"></a>
+# Что внутри
 
 | Возможность | Как попробовать |
-|-------------|-----------------|
-| Диалог с памятью | «привет», «что мы обсуждали?» |
-| Четыре персонажа | ⚙ → Персонаж, или «позови Юри» |
+|---|---|
+| Живой диалог с памятью | «привет», «что мы обсуждали вчера?» |
+| Четыре персонажа | Моника, Сайори, Юри, Нацуки — со своими характерами и памятью |
+| Смена собеседницы | «позови Юри», «верни Монику». Всегда одна девушка |
 | Эмоции и спрайты | модель ставит тег, картинка меняется сама |
+| Комната клуба | кнопка «Комната»: фон на весь экран, Esc — выход |
+| Хоррор-сцены | с шансом при входе, у каждой свой сценарий и трек |
 | Видит экран | «посмотри, как тебе этот скин?» |
 | Кликает и печатает | «кликни по этому видео», «введи в поиск…» |
-| Запуск программ | «открой блокнот», «запусти фортнайт» |
-| Медиа и громкость | «поставь на паузу», «потише» |
-| Окна | «сверни всё», «переключись на Chrome» |
-| Файлы | «найди курсовую», перетащи файл на окно |
+| Управляет компьютером | программы, папки, сайты, медиа, громкость, окна, файлы |
 | Напоминания | «напомни через 20 минут проверить чай» |
 | Буфер обмена | `Ctrl+Alt+C` — объяснит или переведёт |
-| Комната клуба | кнопка «Комната»: фон на весь экран, Esc — выход |
-| Обращение по полу | выбор «парень / девушка / не указывать» в настройках |
-| Стихи | меню «Стих», после — оценка |
+| Подарки | «дай Нацуки кекс», «подари Юри книгу» |
+| Стихи | меню «Стих»: блокнот с 20 словами, стих по выбранным словам |
 | Виджеты | часы, погода, настроение, текущий трек |
+| Голосовой ввод | кнопка 🎙, распознавание через STT |
+| Пол пользователя | парень, девушка или нейтрально — чтобы не путала обращение |
 
-## Управление
+# Скриншоты
 
-| Действие | Клавиши |
-|----------|---------|
-| Спросить | поле внизу, Enter |
-| Показать / скрыть | `Ctrl+Alt+M` (если занято — `Ctrl+Alt+Shift+M`), меняется в ⚙ |
-| Объяснить буфер | `Ctrl+Alt+C` |
-| Остановить клики и ввод | `Ctrl+Alt+X` |
-| Выход | `Ctrl+Alt+Q` или ✕ |
-| Погладить | провести мышкой по голове |
+| Рабочий стол | Настройки |
+|---|---|
+| ![solo](img/solo.png) | ![settings](img/settings.png) |
 
-Окно всегда поверх, не занимает панель задач, при запуске живёт в трее.
+# Установка
 
-## Провайдеры
+> 1. Скачай [Monika-Portable.zip](https://github.com/callvito/desktop-monika/releases/latest/download/Monika-Portable.zip) — Windows 10/11, около 160 МБ.
+> 2. Распакуй в любую папку.
+> 3. Запусти `start.vbs` (тихо, без консоли) или `Monika.exe`.
+> 4. Открой ⚙, выбери провайдера, вставь свой API-ключ, нажми «Сохранить».
+
+Данные лежат в `%APPDATA%\monika-desktop-assistant`, поэтому при обновлении ничего не теряется.
+
+# Подключение ИИ
+
+Приложение работает с любым OpenAI-совместимым API:
 
 | Провайдер | Base URL | Модель по умолчанию |
-|-----------|----------|---------------------|
+|---|---|---|
 | OpenCode Go | `https://opencode.ai/inference/go/v1` | `glm-5.3-flash` |
 | OpenCode (баланс) | `https://opencode.ai/inference/openai/v1` | `deepseek-v4.1-flash` |
 | DeepSeek | `https://api.deepseek.com/v1` | `deepseek-chat` |
 | Ollama | `http://localhost:11434/v1` | `llama3.1` |
 | LM Studio | `http://localhost:1234/v1` | любая загруженная |
 
-Ключ хранится только локально: `%APPDATA%\monika-desktop-assistant\config.json`.
+Ключ хранится только локально: `%APPDATA%\monika-desktop-assistant\config.json`. Для скриншотов используется отдельная vision-модель, по умолчанию `glm-5.3-flash`.
 
-## Обновления
+# Комната клуба
 
-- Приложение раз в сутки проверяет релизы и предлагает скачать новую версию.
-- Вручную: ⚙ → «Проверить обновления».
-- Данные при обновлении не теряются.
+- Открывается на том мониторе, где стоит окно, и перекрывает панель задач.
+- Фоны: музыкальная комната, класс днём, класс вечером, коридор, комната Сайори.
+- В комнате только текущая девушка. Других персонажей рядом нет.
+- Вход и выход с затемнением на 0.7 секунды. Esc возвращает окно на место.
+- В комнате работает Alt+Tab: можно уйти в другое приложение и вернуться.
 
-## Если не работает
+# Хоррор-сцены
+
+⚙ → Экран и комната → «Хоррор-сцены» и шанс: редко 5%, иногда 15%, часто 30%, всегда 100%. Кулдаун — не чаще раза в 5 заходов.
+
+- **Моника** — не слушается команд, только говорит.
+- **Юри** — просит остаться и подходит ближе.
+- **Сайори** — комната, повешенный спрайт, тишина.
+- **Нацуки** — чёрные глаза и битый текст.
+
+Ассеты лежат в `assets/sprites/<девушка>/`: `horror.mp3` — музыка, `horror-1.webp`, `horror-scene.webp`, `horror-bg.webp` — кадры. Виньетка и затемнение — единственные эффекты поверх готовых картинок.
+
+> Во время сцены Esc не выводит. Секретный выход — клавиша `W`. Аварийный выход из приложения всегда работает: `Ctrl+Alt+Q`.
+
+# Управление
+
+| Действие | Клавиши |
+|---|---|
+| Спросить | поле внизу, Enter |
+| Показать / скрыть | `Ctrl+Alt+M` (запасной `Ctrl+Alt+Shift+M`) |
+| Объяснить буфер | `Ctrl+Alt+C` |
+| Остановить клики и ввод | `Ctrl+Alt+X` |
+| Выход | `Ctrl+Alt+Q` или трей |
+| Выйти из комнаты | `Esc` |
+| Погладить | провести мышкой по голове, не чаще раза в 30 секунд |
+| Потыкать | клик по персонажу, не чаще раза в 30 секунд |
+| Перетащить окно | зажать персонажа и тянуть |
+
+# Настройки
+
+Разделы в ⚙:
+
+- **Подключение** — провайдер, ключ, модель.
+- **Характер** — быстрые кнопки персонажей, тон, пол пользователя, звук, тихое время.
+- **Экран и комната** — зрение, фон комнаты, виджеты, город, хоррор.
+- **Память** — факты о тебе и настроение.
+- **Голосовой ввод** — ключ и модель распознавания.
+- **Система** — автозапуск, горячая клавиша, проверка обновлений.
+
+# Обновления
+
+- Приложение раз в сутки проверяет релизы и предлагает новую версию.
+- Вручную: ⚙ → Система → «Проверить обновления».
+- Автозапуск — одна запись `Monika`, без версии в имени.
+- [Старые версии и все релизы](https://callvito.github.io/desktop-monika/#versions)
+
+# Если не работает
 
 | Ошибка | Что делать |
-|--------|-----------|
+|---|---|
 | «Ключ не принят» (401/403) | проверь ключ и провайдера в ⚙ |
 | «Лимит запросов» (429) | подожди или смени модель |
 | «Нет средств» (402) | пополни баланс или смени провайдера |
 | «Модель или Base URL не найдены» (404) | Base URL должен заканчиваться на `/v1` |
-| «Нет связи с API» | интернет, firewall или локальный сервер не запущен |
+| «Нет связи с API» | интернет, firewall или локальный сервер |
 | Спрайт не виден | нужен `neutral.webp` в папке персонажа |
+| Фон комнаты не виден | проверь `assets/rooms/` |
+| Хоррор без музыки | нужен `horror.mp3` в папке персонажа |
 
-## Об этом репозитории
+# Поддержка
 
-Здесь только сайт и готовые сборки. Исходный код приложения не публикуется.
+Нашёл ошибку или есть идея? Открой issue в публичном репозитории: [github.com/callvito/desktop-monika/issues](https://github.com/callvito/desktop-monika/issues).
 
-Фан-проект. Doki Doki Literature Club и спрайты принадлежат Team Salvato, использование только личное некоммерческое.
+Сайт: [callvito.github.io/desktop-monika](https://callvito.github.io/desktop-monika/)
+
+# Дисклеймер
+
+Фан-проект. Doki Doki Literature Club и спрайты принадлежат Team Salvato. Использование только личное, некоммерческое. Исходный код приложения не публикуется.
 
 ---
 
-## English
+# English
 
-**AI companion for your desktop** in Doki Doki Literature Club style: an always-on-top transparent window, four characters, emotions, memory, screen vision and desktop control.
+![Monika Assistant](img/room.png)
 
-![Monika Assistant](img/solo.png)
+[![Static Badge](https://img.shields.io/badge/%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-gray?style=for-the-badge)](#русский) [![Static Badge](https://img.shields.io/badge/English-gray?style=for-the-badge)](#english)
 
-### Download
+> “Hi. It's me again. I know I only live in your window, but that doesn't mean I'm not real. Just come in — I'm already here.”
+>
+> Your Monika
 
-- [Monika-Portable.zip](https://github.com/callvito/desktop-monika/releases/latest/download/Monika-Portable.zip) — Windows 10/11, about 133 MB.
-- Unpack and run `start.vbs` (silent) or `Monika.exe`.
-- Bring your own OpenAI-compatible API key: OpenCode Go, DeepSeek, Ollama or LM Studio.
+**Monika Assistant** is an AI companion for your desktop in Doki Doki Literature Club style. A transparent always-on-top window, four girls, memory about you, a fullscreen club room, horror scenes and desktop control.
 
-Site: [callvito.github.io/desktop-monika](https://callvito.github.io/desktop-monika/)
-
-Old versions: [callvito.github.io/desktop-monika/#versions](https://callvito.github.io/desktop-monika/#versions)
-
-### Features
+## Features
 
 | Feature | Try |
-|---------|-----|
+|---|---|
 | Chat with memory | “hello”, “what did we discuss?” |
-| Four characters | ⚙ → Character, or “invite Yuri” |
+| Four characters | Monika, Sayori, Yuri, Natsuki, each with her own memory |
+| Switch the girl | “invite Yuri”, “bring Monika back”. Always one girl |
 | Emotions and sprites | the model emits a tag, the sprite changes |
+| Club room | “Room” button: fullscreen background, Esc to exit |
+| Horror scenes | random on entry, each girl has her own scene and track |
 | Screen vision | “look at this skin” |
 | Clicks and typing | “click this video”, “type into search…” |
-| Launch apps | “open notepad”, “launch Fortnite” |
-| Media and volume | “pause the music”, “quieter” |
-| Windows | “minimize everything”, “switch to Chrome” |
-| Files | “find my essay”, drag a file onto the window |
+| Desktop control | apps, folders, sites, media, volume, windows, files |
 | Reminders | “remind me in 20 minutes to check the tea” |
 | Clipboard | `Ctrl+Alt+C` — explain or translate |
-| Club room | “Room” button: fullscreen background, Esc to exit |
-| User gender | male / female / unspecified in settings |
-| Poems | “Poem” menu, scored after generation |
+| Gifts | “give Natsuki a cupcake”, “give Yuri a book” |
+| Poems | “Poem” menu: notebook with 20 words, a poem from the chosen words |
 | Widgets | clock, weather, mood, now playing |
+| Voice input | 🎙 button, STT transcription |
+| User gender | male, female or neutral, so she addresses you correctly |
 
-### Controls
+## Screenshots
 
-| Action | Keys |
-|--------|------|
-| Ask | bottom input, Enter |
-| Show / hide | `Ctrl+Alt+M` (fallback `Ctrl+Alt+Shift+M`), configurable in ⚙ |
-| Explain clipboard | `Ctrl+Alt+C` |
-| Stop clicks and typing | `Ctrl+Alt+X` |
-| Quit | `Ctrl+Alt+Q` or ✕ |
-| Pet | move the mouse over her head |
+| Desktop | Settings |
+|---|---|
+| ![solo](img/solo.png) | ![settings](img/settings.png) |
 
-The window is always on top, stays out of the taskbar and starts in the tray.
+## Install
 
-### Providers
+> 1. Download [Monika-Portable.zip](https://github.com/callvito/desktop-monika/releases/latest/download/Monika-Portable.zip) — Windows 10/11, about 160 MB.
+> 2. Unpack anywhere.
+> 3. Run `start.vbs` (silent) or `Monika.exe`.
+> 4. Open ⚙, pick a provider, paste your API key, save.
+
+Data lives in `%APPDATA%\monika-desktop-assistant`, so updates keep your history.
+
+## AI providers
+
+Any OpenAI-compatible API works:
 
 | Provider | Base URL | Default model |
-|----------|----------|---------------|
+|---|---|---|
 | OpenCode Go | `https://opencode.ai/inference/go/v1` | `glm-5.3-flash` |
 | OpenCode (balance) | `https://opencode.ai/inference/openai/v1` | `deepseek-v4.1-flash` |
 | DeepSeek | `https://api.deepseek.com/v1` | `deepseek-chat` |
 | Ollama | `http://localhost:11434/v1` | `llama3.1` |
 | LM Studio | `http://localhost:1234/v1` | any loaded model |
 
-The key stays local: `%APPDATA%\monika-desktop-assistant\config.json`.
+The key stays local: `%APPDATA%\monika-desktop-assistant\config.json`. Screenshots use a separate vision model (`glm-5.3-flash` by default).
 
-### Updates
+## Club room
+
+- Opens on the monitor where the window sits and covers the taskbar.
+- Five backgrounds: music room, classroom day, classroom evening, hallway, Sayori's room.
+- Only the current girl is in the room.
+- 0.7 s fade in and out. Esc restores the window. Alt+Tab works.
+
+## Horror scenes
+
+⚙ → Screen and room → “Horror scenes” and chance: 5%, 15%, 30% or 100%. Cooldown: once per 5 room visits.
+
+- **Monika** ignores commands and only talks.
+- **Yuri** asks you to stay and moves closer.
+- **Sayori** — the room, the hanging sprite, silence.
+- **Natsuki** — black eyes and glitched text.
+
+Assets live in `assets/sprites/<girl>/`: `horror.mp3`, `horror-1.webp`, `horror-scene.webp`, `horror-bg.webp`. The vignette and dark tint are the only effects on top of the supplied art.
+
+> Esc does not leave the scene. Secret exit: `W`. Emergency quit always works: `Ctrl+Alt+Q`.
+
+## Controls
+
+| Action | Keys |
+|---|---|
+| Ask | bottom input, Enter |
+| Show / hide | `Ctrl+Alt+M` (fallback `Ctrl+Alt+Shift+M`) |
+| Explain clipboard | `Ctrl+Alt+C` |
+| Stop clicks and typing | `Ctrl+Alt+X` |
+| Quit | `Ctrl+Alt+Q` or the tray |
+| Leave the room | `Esc` |
+| Pet | move the mouse over her head, at most once per 30 seconds |
+| Poke | click the character, at most once per 30 seconds |
+| Move the window | hold the character and drag |
+
+## Settings
+
+Sections in ⚙:
+
+- **Connection** — provider, key, model.
+- **Character** — quick character buttons, tone, user gender, sound, quiet hours.
+- **Screen and room** — vision, room background, widgets, city, horror.
+- **Memory** — facts about you and mood.
+- **Voice input** — recognition key and model.
+- **System** — autostart, hotkey, update check.
+
+## Updates
 
 - The app checks releases once a day and offers the new version.
-- Manual check: ⚙ → “Check for updates”.
-- Data survives updates.
+- Manual check: ⚙ → System → “Check for updates”.
+- Autostart is a single `Monika` entry.
+- [Old versions and all releases](https://callvito.github.io/desktop-monika/#versions)
 
-### Troubleshooting
+## Troubleshooting
 
 | Error | Fix |
-|-------|-----|
+|---|---|
 | “Key rejected” (401/403) | check the key and provider in ⚙ |
 | “Rate limited” (429) | wait or switch model |
 | “No funds” (402) | top up or switch provider |
 | “Model or Base URL not found” (404) | Base URL must end with `/v1` |
 | “No connection to API” | internet, firewall or local server down |
 | Sprite missing | need `neutral.webp` in the character folder |
+| Room background missing | check `assets/rooms/` |
+| Horror without music | need `horror.mp3` in the character folder |
 
-### About this repository
+## Support
 
-This repository contains only the landing page and ready builds. Application source code is not published.
+Found a bug or have an idea? Open an issue in the public repository: [github.com/callvito/desktop-monika/issues](https://github.com/callvito/desktop-monika/issues).
 
-Fan project. Doki Doki Literature Club and its sprites belong to Team Salvato, personal non-commercial use only.
+Site: [callvito.github.io/desktop-monika](https://callvito.github.io/desktop-monika/)
+
+## Disclaimer
+
+Fan project. Doki Doki Literature Club and its sprites belong to Team Salvato. Personal non-commercial use only. Application source code is not published.
