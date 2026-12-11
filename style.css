@@ -855,7 +855,13 @@ a:hover { color: #fff; }
   .char-line { font-size: 16px; }
 }
 
-@media (max-width: 1379px) {
+@media (min-width: 1200px) and (max-width: 1379px) {
+  .hero, .section { max-width: 980px; }
+  .companion { width: 120px; right: 0; }
+  .companion-line { font-size: 11px; padding: 8px 10px; }
+}
+
+@media (max-width: 1199px) {
   .companion { display: none; }
 }
 
@@ -869,7 +875,7 @@ a:hover { color: #fff; }
   .hero::before { transition: none; transform: translateX(-50%) scale(1.03); }
   .vn-sprite { transition: none; transform: translateX(-50%); }
   .scene-layer, .companion { transition: none; }
-  .cursor-glow, .curtain { display: none; }
+  .curtain { display: none; }
   .vn-line[data-typing="1"]::after,
   .char-line[data-typing="1"]::after,
   #sc-response[data-typing="1"]::after { animation: none; }

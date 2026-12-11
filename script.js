@@ -333,15 +333,19 @@ function setupScenery () {
   sections.forEach((section) => sceneObserver.observe(section))
   const hero = document.querySelector('.hero')
   if (hero) {
-    const heroObserver = new IntersectionObserver((entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) setCompanion('')
-    }, { threshold: 0.2 })
-    heroObserver.observe(hero)
+    let frame = 0
+    window.addEventListener('scroll', () => {
+      if (frame) return
+      frame = requestAnimationFrame(() => {
+        frame = 0
+        if (window.scrollY < hero.offsetTop + hero.offsetHeight * 0.55) setCompanion('')
+      })
+    }, { passive: true })
   }
 }
 
 function setupCursorGlow () {
-  if (reduceMotion || !window.matchMedia('(pointer: fine)').matches) return
+  if (!window.matchMedia('(pointer: fine)').matches) return
   const glow = document.getElementById('cursor-glow')
   if (!glow) return
   let x = window.innerWidth / 2
