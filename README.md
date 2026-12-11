@@ -40,7 +40,7 @@
 
 # Установка
 
-> 1. Скачай [Monika-Portable.zip](https://github.com/callvito/desktop-monika/releases/latest/download/Monika-Portable.zip) — Windows 10/11, около 142 МБ.
+> 1. Скачай [Monika-Portable.zip](https://github.com/callvito/desktop-monika/releases/latest/download/Monika-Portable.zip) — Windows 10/11, около 143 МБ.
 > 2. Распакуй в любую папку.
 > 3. Запусти `start.vbs` (тихо, без консоли) или `Monika.exe`.
 > 4. Открой ⚙, выбери провайдера, вставь свой API-ключ, нажми «Сохранить».
@@ -180,7 +180,7 @@
 
 ## Install
 
-> 1. Download [Monika-Portable.zip](https://github.com/callvito/desktop-monika/releases/latest/download/Monika-Portable.zip) — Windows 10/11, about 142 MB.
+> 1. Download [Monika-Portable.zip](https://github.com/callvito/desktop-monika/releases/latest/download/Monika-Portable.zip) — Windows 10/11, about 143 MB.
 > 2. Unpack anywhere.
 > 3. Run `start.vbs` (silent) or `Monika.exe`.
 > 4. Open ⚙, pick a provider, paste your API key, save.
