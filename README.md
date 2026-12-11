@@ -29,7 +29,7 @@ AI-компаньон на рабочем столе в стиле Doki Doki Lit
 | Файлы | «найди курсовую», перетащи файл на окно |
 | Напоминания | «напомни через 20 минут проверить чай» |
 | Буфер обмена | `Ctrl+Alt+C` — объяснит или переведёт |
-| Компания и подарки | «позови Юри и Нацуки», «дай Нацуки кекс» |
+| Комната клуба | кнопка «Комната»: фон на весь экран, Esc — выход |
 | Стихи | меню «Стих», после — оценка |
 | Виджеты | часы, погода, настроение, текущий трек |
 
@@ -112,7 +112,7 @@ Site: [callvito.github.io/desktop-monika](https://callvito.github.io/desktop-mon
 | Files | “find my essay”, drag a file onto the window |
 | Reminders | “remind me in 20 minutes to check the tea” |
 | Clipboard | `Ctrl+Alt+C` — explain or translate |
-| Company and gifts | “invite Yuri and Natsuki”, “give Natsuki a cupcake” |
+| Club room | “Room” button: fullscreen background, Esc to exit |
 | Poems | “Poem” menu, scored after generation |
 | Widgets | clock, weather, mood, now playing |
 
