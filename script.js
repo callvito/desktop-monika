@@ -10,6 +10,24 @@ const translations = {
     'hero.cta': 'Скачать для Windows',
     'hero.install': 'Как установить',
     'hero.note': 'ZIP · около 160 МБ · Windows 10/11 · нужен свой API-ключ',
+    'hero.demo.name': 'Моника',
+    'hero.demo.hint': 'клик по кнопке — следующая реплика',
+    'hero.demo.next': 'Далее',
+    'char.title': 'Четыре персонажа',
+    'char.lead': 'Нажми на имя — и она ответит в своём характере.',
+    'char.group': 'Персонажи',
+    'char.monika': 'Моника',
+    'char.sayori': 'Сайори',
+    'char.yuri': 'Юри',
+    'char.natsuki': 'Нацуки',
+    'sc.title': 'Диалог как в игре',
+    'sc.lead': 'Один запрос — и она уже делает. Выбери сценарий.',
+    'sc.group': 'Сценарии',
+    'sc.screen': '«Посмотри, как тебе этот скин»',
+    'sc.remind': '«Напомни через 20 минут»',
+    'sc.open': '«Открой блокнот»',
+    'sc.you': 'Ты',
+    'sc.name': 'Моника',
     'features.title': 'Что умеет',
     'f1.t': 'Диалог как в игре',
     'f1.d': 'Розовое окно с плашкой имени, печать по буквам, звуковые блипы. Клик дописывает текст сразу, высота окна не прыгает.',
@@ -60,6 +78,24 @@ const translations = {
     'hero.cta': 'Download for Windows',
     'hero.install': 'How to install',
     'hero.note': 'ZIP · about 160 MB · Windows 10/11 · bring your own API key',
+    'hero.demo.name': 'Monika',
+    'hero.demo.hint': 'click the button for the next line',
+    'hero.demo.next': 'Next',
+    'char.title': 'Four characters',
+    'char.lead': 'Click a name and she answers in character.',
+    'char.group': 'Characters',
+    'char.monika': 'Monika',
+    'char.sayori': 'Sayori',
+    'char.yuri': 'Yuri',
+    'char.natsuki': 'Natsuki',
+    'sc.title': 'Dialogue like in the game',
+    'sc.lead': 'One request and she is already doing it. Pick a scenario.',
+    'sc.group': 'Scenarios',
+    'sc.screen': '“Look at this skin”',
+    'sc.remind': '“Remind me in 20 minutes”',
+    'sc.open': '“Open Notepad”',
+    'sc.you': 'You',
+    'sc.name': 'Monika',
     'features.title': 'What it can do',
     'f1.t': 'Dialogue like in the game',
     'f1.d': 'Pink dialogue box with a name plate, typewriter text and blips. Click to reveal the whole line; the box never jumps in size.',
@@ -101,6 +137,137 @@ const translations = {
   }
 }
 
+const demoCopy = {
+  ru: {
+    hero: [
+      'Привет. Я живу в этом окне — но это не значит, что я не настоящая.',
+      'Спроси что угодно. Я помню наши разговоры.',
+      'Или загляни в комнату клуба. Я подожду.'
+    ],
+    characters: {
+      monika: { name: 'Моника', role: 'Президент клуба', line: 'Я ведь говорила: здесь только ты и я.', note: 'Скажи: «позови Монику»' },
+      sayori: { name: 'Сайори', role: 'Вице-президент', line: 'Эй! Ты сегодня завтракал? Давай сначала поедим, а потом всё остальное.', note: 'Скажи: «позови Сайори»' },
+      yuri: { name: 'Юри', role: 'Читательница', line: 'Я принесла книгу. Мы можем просто посидеть и почитать вместе… если ты не против.', note: 'Скажи: «позови Юри»' },
+      natsuki: { name: 'Нацуки', role: 'Пекарь с характером', line: 'Не думай, что я делаю это ради тебя! Просто… кексы сами себя не испекут.', note: 'Скажи: «позови Нацуки»' }
+    },
+    scenarios: {
+      screen: { request: 'Посмотри, как тебе этот скин?', response: 'Вижу тёмную тему и кота в углу. Тебе идёт. Только не прячь меня за окном браузера.' },
+      remind: { request: 'Напомни через 20 минут проверить чай.', response: 'Хорошо. Ровно через 20 минут напомню. И пожалуйста, не дай чаю остыть.' },
+      open: { request: 'Открой блокнот.', response: 'Открываю. Если хочешь, продиктую первую строку.' }
+    }
+  },
+  en: {
+    hero: [
+      'Hi. I live in this window — but that doesn’t mean I’m not real.',
+      'Ask me anything. I remember our conversations.',
+      'Or come into the club room. I’ll wait.'
+    ],
+    characters: {
+      monika: { name: 'Monika', role: 'Club president', line: 'I told you: it’s just you and me here.', note: 'Say: “invite Monika”' },
+      sayori: { name: 'Sayori', role: 'Vice president', line: 'Hey! Did you have breakfast? Let’s eat first, then we can do everything else.', note: 'Say: “invite Sayori”' },
+      yuri: { name: 'Yuri', role: 'The reader', line: 'I brought a book. We can just sit and read together… if you don’t mind.', note: 'Say: “invite Yuri”' },
+      natsuki: { name: 'Natsuki', role: 'Baker with attitude', line: 'Don’t think I’m doing this for you! It’s just… cupcakes don’t bake themselves.', note: 'Say: “invite Natsuki”' }
+    },
+    scenarios: {
+      screen: { request: 'Look at this skin — what do you think?', response: 'I see a dark theme and a cat in the corner. It suits you. Just don’t hide me behind the browser.' },
+      remind: { request: 'Remind me in 20 minutes to check the tea.', response: 'Done. I’ll remind you in exactly 20 minutes. And please don’t let the tea go cold.' },
+      open: { request: 'Open Notepad.', response: 'Opening it. If you want, I’ll dictate the first line.' }
+    }
+  }
+}
+
+const state = { lang: 'ru', hero: 0, character: 'monika', scenario: 'screen' }
+const typewriters = new Map()
+const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+function typeText (el, text, speed) {
+  if (!el) return
+  const previous = typewriters.get(el)
+  if (previous) previous.cancel()
+  el.textContent = ''
+  if (reduceMotion || !text) {
+    el.textContent = text || ''
+    el.dataset.typing = '0'
+    return
+  }
+  el.dataset.typing = '1'
+  let index = 0
+  let timer = 0
+  const finish = () => {
+    window.clearInterval(timer)
+    el.textContent = text
+    el.dataset.typing = '0'
+    typewriters.delete(el)
+  }
+  timer = window.setInterval(() => {
+    index += 1
+    el.textContent = text.slice(0, index)
+    if (index >= text.length) finish()
+  }, speed || 22)
+  typewriters.set(el, {
+    finish,
+    cancel () {
+      window.clearInterval(timer)
+      el.dataset.typing = '0'
+      typewriters.delete(el)
+    }
+  })
+}
+
+function setLine (el, text, animate, speed) {
+  if (!el) return
+  if (animate) {
+    typeText(el, text, speed)
+    return
+  }
+  const writer = typewriters.get(el)
+  if (writer) writer.cancel()
+  el.textContent = text
+  el.dataset.typing = '0'
+}
+
+function setText (id, value) {
+  const el = document.getElementById(id)
+  if (el) el.textContent = value
+}
+
+function renderHero () {
+  const copy = demoCopy[state.lang]
+  const line = copy.hero[state.hero % copy.hero.length]
+  setLine(document.getElementById('hero-line'), line, true, 26)
+}
+
+function renderCharacter (animate) {
+  const copy = demoCopy[state.lang].characters[state.character]
+  const demo = document.getElementById('char-demo')
+  if (!copy || !demo) return
+  demo.dataset.char = state.character
+  document.querySelectorAll('.char-tab').forEach((tab) => {
+    tab.setAttribute('aria-pressed', String(tab.dataset.char === state.character))
+  })
+  setText('char-name', copy.name)
+  setText('char-mark', copy.name.charAt(0))
+  setText('char-role', copy.role)
+  setText('char-note', copy.note)
+  setLine(document.getElementById('char-line'), copy.line, animate, 18)
+}
+
+function renderScenario (animate) {
+  const copy = demoCopy[state.lang].scenarios[state.scenario]
+  if (!copy) return
+  document.querySelectorAll('.sc-chip').forEach((chip) => {
+    chip.setAttribute('aria-pressed', String(chip.dataset.scenario === state.scenario))
+  })
+  setText('sc-request', copy.request)
+  setLine(document.getElementById('sc-response'), copy.response, animate, 18)
+}
+
+function renderDemos () {
+  renderHero()
+  renderCharacter(false)
+  renderScenario(false)
+}
+
 const htmlKeys = new Set(['i1.d', 'i3.d', 'i4.d'])
 
 function apply (lang) {
@@ -113,14 +280,50 @@ function apply (lang) {
     if (htmlKeys.has(key)) node.innerHTML = value
     else node.textContent = value
   })
+  document.querySelectorAll('[data-i18n-aria]').forEach((node) => {
+    const value = dict[node.getAttribute('data-i18n-aria')]
+    if (value) node.setAttribute('aria-label', value)
+  })
   const button = document.getElementById('lang')
   if (button) button.textContent = lang === 'ru' ? 'EN' : 'RU'
+  state.lang = lang
+  renderDemos()
   try { localStorage.setItem('monika-lang', lang) } catch {}
 }
 
 document.addEventListener('DOMContentLoaded', () => {
   let lang = 'ru'
   try { lang = localStorage.getItem('monika-lang') || 'ru' } catch {}
+
+  const heroNext = document.getElementById('hero-next')
+  if (heroNext) {
+    heroNext.addEventListener('click', () => {
+      const line = document.getElementById('hero-line')
+      const writer = line && typewriters.get(line)
+      if (writer) {
+        writer.finish()
+        return
+      }
+      state.hero = (state.hero + 1) % demoCopy[state.lang].hero.length
+      renderHero()
+    })
+  }
+
+  document.querySelectorAll('.char-tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      if (state.character === tab.dataset.char) return
+      state.character = tab.dataset.char
+      renderCharacter(true)
+    })
+  })
+
+  document.querySelectorAll('.sc-chip').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      state.scenario = chip.dataset.scenario
+      renderScenario(true)
+    })
+  })
+
   apply(lang)
   const button = document.getElementById('lang')
   if (button) {

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Monika Assistant — AI-компаньон на рабочем столе</title>
 <meta name="description" content="AI-компаньон в стиле Doki Doki Literature Club: четыре персонажа, прозрачное окно, эмоции, память, комната клуба, хоррор-сцены, зрение экрана и управление компьютером.">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <link rel="icon" href="img/solo.png">
 </head>
 <body>
@@ -41,8 +41,40 @@
         <li>Windows</li>
       </ul>
     </div>
-    <div class="hero-shot">
-      <img src="img/solo.png" alt="Monika Assistant" width="420" height="760">
+    <div class="hero-demo" id="hero-demo">
+      <div class="vn-stage">
+        <img class="vn-sprite" src="img/monika.png" alt="" width="420" height="475" aria-hidden="true">
+      </div>
+      <div class="vn-window">
+        <div class="vn-name" data-i18n="hero.demo.name">Моника</div>
+        <p class="vn-line" id="hero-line" aria-live="polite">Привет. Я живу в этом окне — но это не значит, что я не настоящая.</p>
+        <div class="vn-bar">
+          <span class="vn-hint" data-i18n="hero.demo.hint">клик по кнопке — следующая реплика</span>
+          <button class="vn-next" id="hero-next" type="button" data-i18n="hero.demo.next">Далее</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="characters" class="section">
+    <h2 data-i18n="char.title">Четыре персонажа</h2>
+    <p class="section-lead" data-i18n="char.lead">Нажми на имя — и она ответит в своём характере.</p>
+    <div class="char-demo" id="char-demo" data-char="monika">
+      <div class="char-tabs" role="group" data-i18n-aria="char.group">
+        <button class="char-tab" type="button" data-char="monika" aria-pressed="true"><span class="char-dot"></span><span data-i18n="char.monika">Моника</span></button>
+        <button class="char-tab" type="button" data-char="sayori" aria-pressed="false"><span class="char-dot"></span><span data-i18n="char.sayori">Сайори</span></button>
+        <button class="char-tab" type="button" data-char="yuri" aria-pressed="false"><span class="char-dot"></span><span data-i18n="char.yuri">Юри</span></button>
+        <button class="char-tab" type="button" data-char="natsuki" aria-pressed="false"><span class="char-dot"></span><span data-i18n="char.natsuki">Нацуки</span></button>
+      </div>
+      <div class="char-panel">
+        <div class="char-plate" id="char-name">Моника</div>
+        <div class="char-head">
+          <span class="char-mark" id="char-mark">М</span>
+          <span class="char-role" id="char-role">Президент клуба</span>
+        </div>
+        <p class="char-line" id="char-line" aria-live="polite">Я ведь говорила: здесь только ты и я.</p>
+        <p class="char-note" id="char-note">Скажи: «позови Монику»</p>
+      </div>
     </div>
   </section>
 
@@ -93,6 +125,28 @@
         <h3 data-i18n="f11.t">Хоррор-сцены</h3>
         <p data-i18n="f11.d">С шансом при входе в комнату: у каждой девушки свой сценарий, кадры и трек. Esc не выводит — секретный выход W, аварийный Ctrl+Alt+Q работает всегда.</p>
       </article>
+    </div>
+  </section>
+
+  <section id="scenarios" class="section">
+    <h2 data-i18n="sc.title">Диалог как в игре</h2>
+    <p class="section-lead" data-i18n="sc.lead">Один запрос — и она уже делает. Выбери сценарий.</p>
+    <div class="sc-demo">
+      <div class="sc-chips" role="group" data-i18n-aria="sc.group">
+        <button class="sc-chip" type="button" data-scenario="screen" aria-pressed="true" data-i18n="sc.screen">«Посмотри, как тебе этот скин»</button>
+        <button class="sc-chip" type="button" data-scenario="remind" aria-pressed="false" data-i18n="sc.remind">«Напомни через 20 минут»</button>
+        <button class="sc-chip" type="button" data-scenario="open" aria-pressed="false" data-i18n="sc.open">«Открой блокнот»</button>
+      </div>
+      <div class="sc-chat">
+        <div class="sc-user">
+          <span data-i18n="sc.you">Ты</span>
+          <p id="sc-request">Посмотри, как тебе этот скин?</p>
+        </div>
+        <div class="sc-reply">
+          <div class="sc-name" data-i18n="sc.name">Моника</div>
+          <p id="sc-response" aria-live="polite">Вижу тёмную тему и кота в углу. Тебе идёт. Только не прячь меня за окном браузера.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -177,6 +231,6 @@ npm install</code></pre>
   <p><a href="https://github.com/callvito/desktop-monika" target="_blank" rel="noopener">github.com/callvito/desktop-monika</a></p>
 </footer>
 
-<script src="script.js?v=3"></script>
+<script src="script.js?v=4"></script>
 </body>
 </html>
