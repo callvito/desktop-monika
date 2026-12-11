@@ -21,6 +21,10 @@
 | Эмоции и спрайты | модель ставит тег, картинка меняется сама |
 | Комната клуба | кнопка «Комната»: фон на весь экран, Esc — выход |
 | Хоррор-сцены | с шансом при входе, у каждой свой сценарий и трек |
+| Второе видео | «найди котиков», «открой второе видео» |
+| MCP-инструменты | настройки → MCP, локальные серверы |
+| Заметки и задачи | «запиши», «добавь задачу», «таймер на 25 минут» |
+| Веб-поиск | «найди в интернете…», «прочитай страницу…» |
 | Видит экран | «посмотри, как тебе этот скин?» |
 | Кликает и печатает | «кликни по этому видео», «введи в поиск…» |
 | Управляет компьютером | программы, папки, сайты, медиа, громкость, окна, файлы |
@@ -161,6 +165,10 @@
 | Emotions and sprites | the model emits a tag, the sprite changes |
 | Club room | “Room” button: fullscreen background, Esc to exit |
 | Horror scenes | random on entry, each girl has her own scene and track |
+| Second video | “find cats”, “open the second video” |
+| MCP tools | settings → MCP, local servers |
+| Notes and tasks | “write this down”, “add a task”, “25 minute timer” |
+| Web search | “search the web…”, “read this page…” |
 | Screen vision | “look at this skin” |
 | Clicks and typing | “click this video”, “type into search…” |
 | Desktop control | apps, folders, sites, media, volume, windows, files |
