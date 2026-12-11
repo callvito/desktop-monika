@@ -14,6 +14,8 @@ AI-компаньон на рабочем столе в стиле Doki Doki Lit
 
 Сайт: [callvito.github.io/desktop-monika](https://callvito.github.io/desktop-monika/)
 
+Старые версии: [callvito.github.io/desktop-monika/#versions](https://callvito.github.io/desktop-monika/#versions)
+
 ## Что умеет
 
 | Возможность | Как попробовать |
@@ -30,6 +32,7 @@ AI-компаньон на рабочем столе в стиле Doki Doki Lit
 | Напоминания | «напомни через 20 минут проверить чай» |
 | Буфер обмена | `Ctrl+Alt+C` — объяснит или переведёт |
 | Комната клуба | кнопка «Комната»: фон на весь экран, Esc — выход |
+| Обращение по полу | выбор «парень / девушка / не указывать» в настройках |
 | Стихи | меню «Стих», после — оценка |
 | Виджеты | часы, погода, настроение, текущий трек |
 
@@ -97,6 +100,8 @@ AI-компаньон на рабочем столе в стиле Doki Doki Lit
 
 Site: [callvito.github.io/desktop-monika](https://callvito.github.io/desktop-monika/)
 
+Old versions: [callvito.github.io/desktop-monika/#versions](https://callvito.github.io/desktop-monika/#versions)
+
 ### Features
 
 | Feature | Try |
@@ -113,6 +118,7 @@ Site: [callvito.github.io/desktop-monika](https://callvito.github.io/desktop-mon
 | Reminders | “remind me in 20 minutes to check the tea” |
 | Clipboard | `Ctrl+Alt+C` — explain or translate |
 | Club room | “Room” button: fullscreen background, Esc to exit |
+| User gender | male / female / unspecified in settings |
 | Poems | “Poem” menu, scored after generation |
 | Widgets | clock, weather, mood, now playing |
 
