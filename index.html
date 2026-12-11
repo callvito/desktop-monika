@@ -36,7 +36,9 @@
   "inLanguage": ["ru", "en"]
 }
 </script>
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="preload" href="fonts/ptsans-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ptsans-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=7">
 <link rel="icon" href="img/solo.png">
 </head>
 <body>
@@ -86,7 +88,7 @@
     </div>
   </section>
 
-  <section id="characters" class="section">
+  <section id="characters" class="section" data-chapter="01">
     <h2 data-i18n="char.title">Четыре персонажа</h2>
     <p class="section-lead" data-i18n="char.lead">Нажми на имя — и она ответит в своём характере.</p>
     <div class="char-demo" id="char-demo" data-char="monika">
@@ -109,7 +111,7 @@
     </div>
   </section>
 
-  <section id="features" class="section">
+  <section id="features" class="section" data-chapter="02">
     <h2 data-i18n="features.title">Что умеет</h2>
     <div class="grid">
       <article class="card">
@@ -159,7 +161,7 @@
     </div>
   </section>
 
-  <section id="scenarios" class="section">
+  <section id="scenarios" class="section" data-chapter="03">
     <h2 data-i18n="sc.title">Диалог как в игре</h2>
     <p class="section-lead" data-i18n="sc.lead">Один запрос — и она уже делает. Выбери сценарий.</p>
     <div class="sc-demo">
@@ -181,7 +183,7 @@
     </div>
   </section>
 
-  <section id="gallery" class="section">
+  <section id="gallery" class="section" data-chapter="04">
     <h2 data-i18n="gallery.title">Скриншоты</h2>
     <div class="gallery">
       <figure class="shot">
@@ -200,7 +202,7 @@
   </section>
 
 
-  <section id="versions" class="section">
+  <section id="versions" class="section" data-chapter="05">
     <h2 data-i18n="versions.title">Старые версии</h2>
     <p class="note" data-i18n="versions.note">Каждый выпуск — отдельный архив. Свежая версия всегда по кнопке «Скачать».</p>
     <ul class="versions">
@@ -240,6 +242,12 @@
   <p><a href="https://github.com/callvito/desktop-monika" target="_blank" rel="noopener">github.com/callvito/desktop-monika</a></p>
 </footer>
 
-<script src="script.js?v=6"></script>
+<dialog id="lightbox" class="lightbox">
+  <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Закрыть">×</button>
+  <img id="lightbox-img" alt="">
+  <p id="lightbox-caption"></p>
+</dialog>
+
+<script src="script.js?v=7"></script>
 </body>
 </html>

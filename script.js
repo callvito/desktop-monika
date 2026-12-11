@@ -275,6 +275,26 @@ function setupReveal () {
   })
 }
 
+function setupParallax () {
+  if (reduceMotion || !window.matchMedia('(pointer: fine)').matches) return
+  const hero = document.querySelector('.hero')
+  if (!hero) return
+  let frame = 0
+  hero.addEventListener('pointermove', (event) => {
+    if (frame) return
+    frame = requestAnimationFrame(() => {
+      frame = 0
+      const rect = hero.getBoundingClientRect()
+      hero.style.setProperty('--px', ((event.clientX - rect.left) / rect.width - 0.5).toFixed(3))
+      hero.style.setProperty('--py', ((event.clientY - rect.top) / rect.height - 0.5).toFixed(3))
+    })
+  })
+  hero.addEventListener('pointerleave', () => {
+    hero.style.setProperty('--px', 0)
+    hero.style.setProperty('--py', 0)
+  })
+}
+
 function apply (lang) {
   const dict = translations[lang] || translations.ru
   document.documentElement.lang = lang
@@ -328,8 +348,39 @@ document.addEventListener('DOMContentLoaded', () => {
     })
   })
 
+  const lightbox = document.getElementById('lightbox')
+  if (lightbox && typeof lightbox.showModal === 'function') {
+    const lightboxImg = document.getElementById('lightbox-img')
+    const lightboxCaption = document.getElementById('lightbox-caption')
+    document.querySelectorAll('.shot').forEach((shot) => {
+      const image = shot.querySelector('img')
+      const caption = shot.querySelector('figcaption')
+      if (!image) return
+      shot.tabIndex = 0
+      shot.setAttribute('role', 'button')
+      if (caption) shot.setAttribute('aria-label', caption.textContent)
+      const open = () => {
+        lightboxImg.src = image.currentSrc || image.src
+        lightboxImg.alt = image.alt
+        lightboxCaption.textContent = caption ? caption.textContent : ''
+        lightbox.showModal()
+      }
+      shot.addEventListener('click', open)
+      shot.addEventListener('keydown', (event) => {
+        if (event.key !== 'Enter' && event.key !== ' ') return
+        event.preventDefault()
+        open()
+      })
+    })
+    document.getElementById('lightbox-close').addEventListener('click', () => lightbox.close())
+    lightbox.addEventListener('click', (event) => {
+      if (event.target === lightbox) lightbox.close()
+    })
+  }
+
   apply(lang)
   setupReveal()
+  setupParallax()
   const button = document.getElementById('lang')
   if (button) {
     button.addEventListener('click', () => {
