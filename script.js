@@ -136,6 +136,13 @@ const demoCopy = {
       screen: { request: 'Посмотри, как тебе этот скин?', response: 'Вижу тёмную тему и кота в углу. Тебе идёт. Только не прячь меня за окном браузера.' },
       remind: { request: 'Напомни через 20 минут проверить чай.', response: 'Хорошо. Ровно через 20 минут напомню. И пожалуйста, не дай чаю остыть.' },
       open: { request: 'Открой блокнот.', response: 'Открываю. Если хочешь, продиктую первую строку.' }
+    },
+    companion: {
+      characters: 'Это мои подруги. Но в комнате всегда только я.',
+      features: 'Я умею видеть экран, открывать программы и напоминать о чае.',
+      scenarios: 'Вот так выглядит наш диалог. Попробуй сценарии.',
+      gallery: 'Смотри. Это я на твоём рабочем столе.',
+      versions: 'Старые версии. Я всё ещё здесь.'
     }
   },
   en: {
@@ -154,11 +161,18 @@ const demoCopy = {
       screen: { request: 'Look at this skin — what do you think?', response: 'I see a dark theme and a cat in the corner. It suits you. Just don’t hide me behind the browser.' },
       remind: { request: 'Remind me in 20 minutes to check the tea.', response: 'Done. I’ll remind you in exactly 20 minutes. And please don’t let the tea go cold.' },
       open: { request: 'Open Notepad.', response: 'Opening it. If you want, I’ll dictate the first line.' }
+    },
+    companion: {
+      characters: 'Those are my friends. But in the room it’s always just me.',
+      features: 'I can see your screen, open apps and remind you about tea.',
+      scenarios: 'This is what our dialogue looks like. Try a scenario.',
+      gallery: 'Look. That’s me on your desktop.',
+      versions: 'Old versions. I’m still here.'
     }
   }
 }
 
-const state = { lang: 'ru', hero: 0, character: 'monika', scenario: 'screen' }
+const state = { lang: 'ru', hero: 0, character: 'monika', scenario: 'screen', section: '' }
 const typewriters = new Map()
 const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -255,6 +269,113 @@ function renderDemos () {
   renderScenario(false)
 }
 
+const SCENE_IMAGES = {
+  'class-day': 'img/scenes/class-day.webp',
+  'class-evening': 'img/scenes/class-evening.webp',
+  hall: 'img/scenes/hall.webp',
+  music: 'img/hero-bg.webp',
+  'room-night': 'img/scenes/room-night.webp'
+}
+let sceneIndex = 0
+
+function renderCompanion () {
+  const line = demoCopy[state.lang].companion[state.section]
+  const node = document.getElementById('companion-line')
+  if (node && line) node.textContent = line
+}
+
+function setCompanion (key) {
+  state.section = key || ''
+  const companion = document.getElementById('companion')
+  if (!companion) return
+  if (!state.section) {
+    companion.classList.remove('show')
+    setTimeout(() => { if (!state.section) companion.hidden = true }, 500)
+    return
+  }
+  renderCompanion()
+  companion.hidden = false
+  requestAnimationFrame(() => companion.classList.add('show'))
+}
+
+function setScene (key) {
+  const url = SCENE_IMAGES[key]
+  if (!url) return
+  const layers = document.querySelectorAll('.scene-layer')
+  if (!layers.length) return
+  const active = layers[sceneIndex]
+  if (active.dataset.scene === key) return
+  const nextIndex = 1 - sceneIndex
+  const next = layers[nextIndex]
+  next.style.backgroundImage = 'url("' + url + '")'
+  next.dataset.scene = key
+  next.classList.add('on')
+  active.classList.remove('on')
+  sceneIndex = nextIndex
+}
+
+function setupScenery () {
+  if (window.matchMedia('(min-width: 900px)').matches) {
+    Object.values(SCENE_IMAGES).forEach((src) => {
+      const image = new Image()
+      image.src = src
+    })
+  }
+  const sections = document.querySelectorAll('.section[data-scene]')
+  if (!sections.length || !('IntersectionObserver' in window)) return
+  const sceneObserver = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue
+      setScene(entry.target.dataset.scene)
+      setCompanion(entry.target.dataset.companion)
+    }
+  }, { rootMargin: '-42% 0px -42% 0px', threshold: 0 })
+  sections.forEach((section) => sceneObserver.observe(section))
+  const hero = document.querySelector('.hero')
+  if (hero) {
+    const heroObserver = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) setCompanion('')
+    }, { threshold: 0.2 })
+    heroObserver.observe(hero)
+  }
+}
+
+function setupCursorGlow () {
+  if (reduceMotion || !window.matchMedia('(pointer: fine)').matches) return
+  const glow = document.getElementById('cursor-glow')
+  if (!glow) return
+  let x = window.innerWidth / 2
+  let y = window.innerHeight / 2
+  let frame = 0
+  const paint = () => {
+    frame = 0
+    glow.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)'
+  }
+  document.addEventListener('pointermove', (event) => {
+    x = event.clientX
+    y = event.clientY
+    glow.classList.add('on')
+    if (!frame) frame = requestAnimationFrame(paint)
+  })
+  document.addEventListener('pointerleave', () => glow.classList.remove('on'))
+}
+
+function setupCurtain () {
+  const curtain = document.getElementById('curtain')
+  if (!curtain) return
+  try { sessionStorage.setItem('monika-intro', '1') } catch {}
+  if (reduceMotion || document.documentElement.classList.contains('no-curtain')) {
+    curtain.remove()
+    return
+  }
+  curtain.addEventListener('click', () => {
+    curtain.classList.add('skip')
+    setTimeout(() => curtain.remove(), 300)
+  })
+  curtain.addEventListener('animationend', () => curtain.remove())
+  setTimeout(() => curtain.remove(), 2200)
+}
+
 function setupReveal () {
   if (reduceMotion || !('IntersectionObserver' in window)) return
   const targets = document.querySelectorAll('.section h2, .section-lead, .card, .shot, .char-demo, .sc-demo, .versions')
@@ -312,6 +433,7 @@ function apply (lang) {
   if (button) button.textContent = lang === 'ru' ? 'EN' : 'RU'
   state.lang = lang
   renderDemos()
+  renderCompanion()
   try { localStorage.setItem('monika-lang', lang) } catch {}
 }
 
@@ -381,6 +503,9 @@ document.addEventListener('DOMContentLoaded', () => {
   apply(lang)
   setupReveal()
   setupParallax()
+  setupScenery()
+  setupCursorGlow()
+  setupCurtain()
   const button = document.getElementById('lang')
   if (button) {
     button.addEventListener('click', () => {
