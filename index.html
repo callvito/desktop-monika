@@ -5,7 +5,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Monika Assistant — AI-компаньон на рабочем столе</title>
 <meta name="description" content="AI-компаньон в стиле Doki Doki Literature Club: четыре персонажа, прозрачное окно, эмоции, память, комната клуба, хоррор-сцены, зрение экрана и управление компьютером.">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="canonical" href="https://callvito.github.io/desktop-monika/">
+<meta name="theme-color" content="#140b12">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Monika Assistant">
+<meta property="og:title" content="Monika Assistant — AI-компаньон на рабочем столе">
+<meta property="og:description" content="Прозрачное окно поверх всех, четыре персонажа, память, комната клуба, хоррор-сцены и управление компьютером.">
+<meta property="og:url" content="https://callvito.github.io/desktop-monika/">
+<meta property="og:image" content="https://callvito.github.io/desktop-monika/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Monika Assistant — AI-компаньон на рабочем столе">
+<meta name="twitter:description" content="Четыре персонажа, память, комната клуба, хоррор-сцены и управление компьютером.">
+<meta name="twitter:image" content="https://callvito.github.io/desktop-monika/img/og.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Monika Assistant",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Windows 10, Windows 11",
+  "description": "AI-компаньон на рабочем столе в стиле Doki Doki Literature Club: четыре персонажа, память, комната клуба, хоррор-сцены и управление компьютером.",
+  "url": "https://callvito.github.io/desktop-monika/",
+  "downloadUrl": "https://github.com/callvito/desktop-monika/releases/latest/download/Monika-Portable.zip",
+  "screenshot": "https://callvito.github.io/desktop-monika/img/room.webp",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "inLanguage": ["ru", "en"]
+}
+</script>
+<link rel="stylesheet" href="style.css?v=5">
 <link rel="icon" href="img/solo.png">
 </head>
 <body>
@@ -33,7 +64,7 @@
         <a class="btn primary" href="https://github.com/callvito/desktop-monika/releases/latest/download/Monika-Portable.zip" data-i18n="hero.cta">Скачать для Windows</a>
         <a class="btn ghost" href="#gallery" data-i18n="hero.gallery">Скриншоты</a>
       </div>
-      <p class="note" data-i18n="hero.note">ZIP · около 160 МБ · Windows 10/11 · нужен свой API-ключ</p>
+      <p class="note" data-i18n="hero.note">ZIP · около 142 МБ · Windows 10/11 · нужен свой API-ключ</p>
       <ul class="badges">
         <li>Electron</li>
         <li>OpenAI-compatible API</li>
@@ -73,6 +104,7 @@
         </div>
         <p class="char-line" id="char-line" aria-live="polite">Я ведь говорила: здесь только ты и я.</p>
         <p class="char-note" id="char-note">Скажи: «позови Монику»</p>
+        <img class="char-portrait" id="char-portrait" src="img/portraits/monika.webp" alt="" width="480" height="480">
       </div>
     </div>
   </section>
@@ -153,15 +185,15 @@
     <h2 data-i18n="gallery.title">Скриншоты</h2>
     <div class="gallery">
       <figure class="shot">
-        <img src="img/solo.png" alt="Monika on the desktop" width="420" height="742" loading="lazy">
+        <img src="img/solo.webp" alt="Monika on the desktop" width="420" height="742" loading="lazy">
         <figcaption data-i18n="gallery.solo">Окно на рабочем столе: спрайт, диалог, виджеты</figcaption>
       </figure>
       <figure class="shot">
-        <img src="img/room.png" alt="Club room" width="960" height="540" loading="lazy">
+        <img src="img/room.webp" alt="Club room" width="960" height="540" loading="lazy">
         <figcaption data-i18n="gallery.room">Комната клуба на весь экран: фон, девушка, диалог</figcaption>
       </figure>
       <figure class="shot">
-        <img src="img/settings.png" alt="Settings" width="420" height="742" loading="lazy">
+        <img src="img/settings.webp" alt="Settings" width="420" height="742" loading="lazy">
         <figcaption data-i18n="gallery.settings">Настройки: разделы по подключению, характеру, комнате и памяти</figcaption>
       </figure>
     </div>
@@ -207,6 +239,6 @@
   <p><a href="https://github.com/callvito/desktop-monika" target="_blank" rel="noopener">github.com/callvito/desktop-monika</a></p>
 </footer>
 
-<script src="script.js?v=5"></script>
+<script src="script.js?v=6"></script>
 </body>
 </html>

@@ -8,7 +8,7 @@ const translations = {
     'hero.lead': 'Прозрачное окно поверх всех, эмоции, память о тебе и управление компьютером. Четыре персонажа в стиле Doki Doki Literature Club, но с настоящей моделью внутри.',
     'hero.cta': 'Скачать для Windows',
     'hero.gallery': 'Скриншоты',
-    'hero.note': 'ZIP · около 160 МБ · Windows 10/11 · нужен свой API-ключ',
+    'hero.note': 'ZIP · около 142 МБ · Windows 10/11 · нужен свой API-ключ',
     'hero.demo.name': 'Моника',
     'hero.demo.hint': 'клик по кнопке — следующая реплика',
     'hero.demo.next': 'Далее',
@@ -67,7 +67,7 @@ const translations = {
     'hero.lead': 'A transparent always-on-top window, emotions, memory about you and control over your computer. Four Doki Doki Literature Club characters, with a real model inside.',
     'hero.cta': 'Download for Windows',
     'hero.gallery': 'Screenshots',
-    'hero.note': 'ZIP · about 160 MB · Windows 10/11 · bring your own API key',
+    'hero.note': 'ZIP · about 142 MB · Windows 10/11 · bring your own API key',
     'hero.demo.name': 'Monika',
     'hero.demo.hint': 'click the button for the next line',
     'hero.demo.next': 'Next',
@@ -231,6 +231,11 @@ function renderCharacter (animate) {
   setText('char-mark', copy.name.charAt(0))
   setText('char-role', copy.role)
   setText('char-note', copy.note)
+  const portrait = document.getElementById('char-portrait')
+  if (portrait) {
+    portrait.src = 'img/portraits/' + state.character + '.webp'
+    portrait.alt = copy.name
+  }
   setLine(document.getElementById('char-line'), copy.line, animate, 18)
 }
 

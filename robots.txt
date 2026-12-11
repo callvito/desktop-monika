@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://callvito.github.io/desktop-monika/sitemap.xml

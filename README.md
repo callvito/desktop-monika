@@ -1,4 +1,4 @@
-![Monika Assistant](img/room.png)
+![Monika Assistant](img/room.webp)
 
 # [![GitHub Release](https://img.shields.io/github/v/release/callvito/desktop-monika?display_name=tag&style=for-the-badge&label=Release&color=5cd18b)](https://github.com/callvito/desktop-monika/releases/latest) ![Static Badge](https://img.shields.io/badge/Platform-Windows-blue?style=for-the-badge&logo=windows) ![Static Badge](https://img.shields.io/badge/Electron-38-9C27B0?style=for-the-badge&logo=electron) ![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/callvito/desktop-monika/total?style=for-the-badge&color=db7100)
 
@@ -36,11 +36,11 @@
 
 | Рабочий стол | Настройки |
 |---|---|
-| ![solo](img/solo.png) | ![settings](img/settings.png) |
+| ![solo](img/solo.webp) | ![settings](img/settings.webp) |
 
 # Установка
 
-> 1. Скачай [Monika-Portable.zip](https://github.com/callvito/desktop-monika/releases/latest/download/Monika-Portable.zip) — Windows 10/11, около 160 МБ.
+> 1. Скачай [Monika-Portable.zip](https://github.com/callvito/desktop-monika/releases/latest/download/Monika-Portable.zip) — Windows 10/11, около 142 МБ.
 > 2. Распакуй в любую папку.
 > 3. Запусти `start.vbs` (тихо, без консоли) или `Monika.exe`.
 > 4. Открой ⚙, выбери провайдера, вставь свой API-ключ, нажми «Сохранить».
@@ -78,7 +78,7 @@
 - **Сайори** — комната, повешенный спрайт, тишина.
 - **Нацуки** — чёрные глаза и битый текст.
 
-Ассеты лежат в `assets/sprites/<девушка>/`: `horror.mp3` — музыка, `horror-1.webp`, `horror-scene.webp`, `horror-bg.webp` — кадры. Виньетка и затемнение — единственные эффекты поверх готовых картинок.
+Ассеты лежат в `assets/sprites/<девушка>/`: `horror.ogg` — музыка, `horror-1.webp`, `horror-scene.webp`, `horror-bg.webp` — кадры. Виньетка и затемнение — единственные эффекты поверх готовых картинок.
 
 > Во время сцены Esc не выводит. Секретный выход — клавиша `W`. Аварийный выход из приложения всегда работает: `Ctrl+Alt+Q`.
 
@@ -125,7 +125,7 @@
 | «Нет связи с API» | интернет, firewall или локальный сервер |
 | Спрайт не виден | нужен `neutral.webp` в папке персонажа |
 | Фон комнаты не виден | проверь `assets/rooms/` |
-| Хоррор без музыки | нужен `horror.mp3` в папке персонажа |
+| Хоррор без музыки | нужен `horror.ogg` в папке персонажа |
 
 # Поддержка
 
@@ -141,7 +141,7 @@
 
 # English
 
-![Monika Assistant](img/room.png)
+![Monika Assistant](img/room.webp)
 
 [![Static Badge](https://img.shields.io/badge/%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-gray?style=for-the-badge)](#русский) [![Static Badge](https://img.shields.io/badge/English-gray?style=for-the-badge)](#english)
 
@@ -176,11 +176,11 @@
 
 | Desktop | Settings |
 |---|---|
-| ![solo](img/solo.png) | ![settings](img/settings.png) |
+| ![solo](img/solo.webp) | ![settings](img/settings.webp) |
 
 ## Install
 
-> 1. Download [Monika-Portable.zip](https://github.com/callvito/desktop-monika/releases/latest/download/Monika-Portable.zip) — Windows 10/11, about 160 MB.
+> 1. Download [Monika-Portable.zip](https://github.com/callvito/desktop-monika/releases/latest/download/Monika-Portable.zip) — Windows 10/11, about 142 MB.
 > 2. Unpack anywhere.
 > 3. Run `start.vbs` (silent) or `Monika.exe`.
 > 4. Open ⚙, pick a provider, paste your API key, save.
@@ -217,7 +217,7 @@ The key stays local: `%APPDATA%\monika-desktop-assistant\config.json`. Screensho
 - **Sayori** — the room, the hanging sprite, silence.
 - **Natsuki** — black eyes and glitched text.
 
-Assets live in `assets/sprites/<girl>/`: `horror.mp3`, `horror-1.webp`, `horror-scene.webp`, `horror-bg.webp`. The vignette and dark tint are the only effects on top of the supplied art.
+Assets live in `assets/sprites/<girl>/`: `horror.ogg`, `horror-1.webp`, `horror-scene.webp`, `horror-bg.webp`. The vignette and dark tint are the only effects on top of the supplied art.
 
 > Esc does not leave the scene. Secret exit: `W`. Emergency quit always works: `Ctrl+Alt+Q`.
 
@@ -264,7 +264,7 @@ Sections in ⚙:
 | “No connection to API” | internet, firewall or local server down |
 | Sprite missing | need `neutral.webp` in the character folder |
 | Room background missing | check `assets/rooms/` |
-| Horror without music | need `horror.mp3` in the character folder |
+| Horror without music | need `horror.ogg` in the character folder |
 
 ## Support
 
