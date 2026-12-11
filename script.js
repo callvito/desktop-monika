@@ -367,15 +367,19 @@ function setupCursorGlow () {
 function setupCurtain () {
   const curtain = document.getElementById('curtain')
   if (!curtain) return
-  try { sessionStorage.setItem('monika-intro', '1') } catch {}
-  if (reduceMotion || document.documentElement.classList.contains('no-curtain')) {
+  if (document.documentElement.classList.contains('no-curtain')) {
     curtain.remove()
     return
   }
+  try { sessionStorage.setItem('monika-intro-v2', '1') } catch {}
   curtain.addEventListener('click', () => {
     curtain.classList.add('skip')
     setTimeout(() => curtain.remove(), 300)
   })
+  if (reduceMotion) {
+    setTimeout(() => curtain.remove(), 1200)
+    return
+  }
   curtain.addEventListener('animationend', () => curtain.remove())
   setTimeout(() => curtain.remove(), 2200)
 }
@@ -418,6 +422,19 @@ function setupParallax () {
     hero.style.setProperty('--px', 0)
     hero.style.setProperty('--py', 0)
   })
+}
+
+function showCurtain () {
+  const node = document.createElement('div')
+  node.className = 'curtain replay'
+  node.setAttribute('aria-hidden', 'true')
+  node.innerHTML = '<div class="curtain-mark">M</div><p>Just Monika</p>'
+  node.addEventListener('click', () => {
+    node.classList.add('skip')
+    setTimeout(() => node.remove(), 300)
+  })
+  document.body.appendChild(node)
+  setTimeout(() => node.remove(), reduceMotion ? 1400 : 2200)
 }
 
 function apply (lang) {
@@ -510,6 +527,8 @@ document.addEventListener('DOMContentLoaded', () => {
   setupScenery()
   setupCursorGlow()
   setupCurtain()
+  const replay = document.getElementById('just-monika')
+  if (replay) replay.addEventListener('click', showCurtain)
   const button = document.getElementById('lang')
   if (button) {
     button.addEventListener('click', () => {

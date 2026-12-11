@@ -174,6 +174,19 @@ main, .foot { position: relative; z-index: 1; }
 }
 
 .no-curtain .curtain { display: none; }
+.no-curtain .curtain.replay { display: grid; }
+
+.just-monika {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--pink-2);
+  font: inherit;
+  font-size: inherit;
+  cursor: pointer;
+}
+
+.just-monika:hover { color: #fff; }
 
 @keyframes curtain-out {
   to { opacity: 0; visibility: hidden; }
@@ -875,7 +888,7 @@ a:hover { color: #fff; }
   .hero::before { transition: none; transform: translateX(-50%) scale(1.03); }
   .vn-sprite { transition: none; transform: translateX(-50%); }
   .scene-layer, .companion { transition: none; }
-  .curtain { display: none; }
+  .curtain { animation: none; }
   .vn-line[data-typing="1"]::after,
   .char-line[data-typing="1"]::after,
   #sc-response[data-typing="1"]::after { animation: none; }
