@@ -38,8 +38,9 @@
 </script>
 <link rel="preload" href="fonts/ptsans-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ptsans-bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=11">
-<link rel="icon" href="img/solo.png">
+<link rel="stylesheet" href="style.css?v=13">
+<link rel="icon" href="img/ddlc-logo.webp">
+<link rel="apple-touch-icon" href="img/ddlc-logo.webp">
 <script>try { if (sessionStorage.getItem('monika-intro-v2') === '1') document.documentElement.classList.add('no-curtain') } catch {}</script>
 </head>
 <body>
@@ -54,12 +55,13 @@
 </div>
 <header class="top">
   <a class="logo" href="#top">
-    <span class="logo-mark">M</span>
+    <span class="logo-mark"><img src="img/ddlc-logo.webp" alt="" width="36" height="36"></span>
     <span>Monika Assistant</span>
   </a>
   <nav class="top-nav">
     <a href="#features" data-i18n="nav.features">Возможности</a>
     <a href="#gallery" data-i18n="nav.gallery">Скриншоты</a>
+    <a href="#art-gallery" data-i18n="nav.art">Галерея</a>
     <a href="https://github.com/callvito/desktop-monika/releases/latest" target="_blank" rel="noopener" data-i18n="nav.download">Скачать</a>
     <a href="https://github.com/callvito/desktop-monika" target="_blank" rel="noopener">GitHub</a>
     <button id="lang" class="lang" type="button" aria-label="Switch language">EN</button>
@@ -245,6 +247,46 @@
       <li><a href="https://github.com/callvito/desktop-monika/releases/tag/v1.0.0">v1.0.0</a></li>
     </ul>
   </section>
+
+  <section id="art-gallery" class="section" data-chapter="06" data-scene="music" data-companion="art">
+    <h2 data-i18n="art.title">Галерея</h2>
+    <p class="section-lead" data-i18n="art.lead">Кадры из клуба. Листай стрелками, точками или свайпом.</p>
+    <div class="carousel" id="art-carousel">
+      <div class="carousel-track" id="art-track">
+        <figure class="art-slide">
+          <img src="img/art/art-1.webp" alt="The Literature Club" width="1000" height="563" loading="lazy">
+          <figcaption data-i18n="art.1">Литературный клуб</figcaption>
+        </figure>
+        <figure class="art-slide">
+          <img src="img/art/art-2.webp" alt="Natsuki at the shelf" width="1000" height="563" loading="lazy">
+          <figcaption data-i18n="art.2">Нацуки у шкафчика</figcaption>
+        </figure>
+        <figure class="art-slide">
+          <img src="img/art/art-3.webp" alt="Monika and Yuri" width="1000" height="563" loading="lazy">
+          <figcaption data-i18n="art.3">Моника и Юри</figcaption>
+        </figure>
+        <figure class="art-slide">
+          <img src="img/art/art-4.webp" alt="In the classroom" width="1000" height="563" loading="lazy">
+          <figcaption data-i18n="art.4">В классе</figcaption>
+        </figure>
+        <figure class="art-slide">
+          <img src="img/art/art-5.webp" alt="Sayori" width="1000" height="563" loading="lazy">
+          <figcaption data-i18n="art.5">Сайори</figcaption>
+        </figure>
+        <figure class="art-slide">
+          <img src="img/art/art-6.webp" alt="Natsuki" width="1000" height="563" loading="lazy">
+          <figcaption data-i18n="art.6">Нацуки</figcaption>
+        </figure>
+        <figure class="art-slide">
+          <img src="img/art/art-7.webp" alt="Yuri" width="1000" height="563" loading="lazy">
+          <figcaption data-i18n="art.7">Юри</figcaption>
+        </figure>
+      </div>
+      <button class="carousel-btn prev" id="art-prev" type="button" data-i18n-aria="art.prev" aria-label="Назад">‹</button>
+      <button class="carousel-btn next" id="art-next" type="button" data-i18n-aria="art.next" aria-label="Вперёд">›</button>
+    </div>
+    <div class="carousel-dots" id="art-dots"></div>
+  </section>
 </main>
 
 <footer class="foot">
@@ -263,6 +305,6 @@
   <p id="lightbox-caption"></p>
 </dialog>
 
-<script src="script.js?v=12"></script>
+<script src="script.js?v=14"></script>
 </body>
 </html>

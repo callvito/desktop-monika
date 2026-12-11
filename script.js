@@ -2,6 +2,7 @@ const translations = {
   ru: {
     'nav.features': 'Возможности',
     'nav.gallery': 'Скриншоты',
+    'nav.art': 'Галерея',
     'nav.download': 'Скачать',
     'hero.eyebrow': 'Персональный AI-компаньон',
     'hero.title': 'Моника живёт на рабочем столе',
@@ -56,11 +57,23 @@ const translations = {
     'gallery.settings': 'Настройки: разделы по подключению, характеру, комнате и памяти',
     'versions.title': 'Старые версии',
     'versions.note': 'Каждый выпуск — отдельный архив. Свежая версия всегда по кнопке «Скачать».',
+    'art.title': 'Галерея',
+    'art.lead': 'Кадры из клуба. Листай стрелками, точками или свайпом.',
+    'art.prev': 'Назад',
+    'art.next': 'Вперёд',
+    'art.1': 'Литературный клуб',
+    'art.2': 'Нацуки у шкафчика',
+    'art.3': 'Моника и Юри',
+    'art.4': 'В классе',
+    'art.5': 'Сайори',
+    'art.6': 'Нацуки',
+    'art.7': 'Юри',
     'foot.note': 'Фан-проект. Doki Doki Literature Club и спрайты — собственность Team Salvato. Только личное некоммерческое использование.'
   },
   en: {
     'nav.features': 'Features',
     'nav.gallery': 'Screenshots',
+    'nav.art': 'Gallery',
     'nav.download': 'Download',
     'hero.eyebrow': 'Personal AI companion',
     'hero.title': 'Monika lives on your desktop',
@@ -115,6 +128,17 @@ const translations = {
     'gallery.settings': 'Settings: sections for connection, character, room and memory',
     'versions.title': 'Old versions',
     'versions.note': 'Every release is a separate archive. The latest one is always behind the Download button.',
+    'art.title': 'Gallery',
+    'art.lead': 'Shots from the club. Scroll with arrows, dots or swipe.',
+    'art.prev': 'Previous',
+    'art.next': 'Next',
+    'art.1': 'The Literature Club',
+    'art.2': 'Natsuki at the shelf',
+    'art.3': 'Monika and Yuri',
+    'art.4': 'In the classroom',
+    'art.5': 'Sayori',
+    'art.6': 'Natsuki',
+    'art.7': 'Yuri',
     'foot.note': 'Fan project. Doki Doki Literature Club and its sprites belong to Team Salvato. Personal non-commercial use only.'
   }
 }
@@ -142,6 +166,7 @@ const demoCopy = {
       features: 'Я умею видеть экран, открывать программы и напоминать о чае.',
       scenarios: 'Вот так выглядит наш диалог. Попробуй сценарии.',
       gallery: 'Смотри. Это я на твоём рабочем столе.',
+      art: 'Это мы в клубе. Листай — тут много кадров.',
       versions: 'Старые версии. Я всё ещё здесь.'
     }
   },
@@ -167,6 +192,7 @@ const demoCopy = {
       features: 'I can see your screen, open apps and remind you about tea.',
       scenarios: 'This is what our dialogue looks like. Try a scenario.',
       gallery: 'Look. That’s me on your desktop.',
+      art: 'This is us at the club. Scroll — there are many shots.',
       versions: 'Old versions. I’m still here.'
     }
   }
@@ -344,6 +370,53 @@ function setupScenery () {
   }
 }
 
+function setupCarousel () {
+  const track = document.getElementById('art-track')
+  if (!track) return
+  const slides = Array.from(track.querySelectorAll('.art-slide'))
+  const dots = document.getElementById('art-dots')
+  const prev = document.getElementById('art-prev')
+  const next = document.getElementById('art-next')
+  if (!slides.length) return
+  let frame = 0
+
+  const step = () => slides[0].getBoundingClientRect().width + 16
+  const current = () => Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / step())))
+  const scrollTo = (index) => {
+    track.scrollTo({ left: index * step(), behavior: reduceMotion ? 'auto' : 'smooth' })
+  }
+  const update = () => {
+    const index = current()
+    if (dots) {
+      Array.from(dots.children).forEach((dot, i) => dot.classList.toggle('on', i === index))
+    }
+    if (prev) prev.disabled = index === 0
+    if (next) next.disabled = index === slides.length - 1
+  }
+
+  if (dots) {
+    slides.forEach((slide, index) => {
+      const dot = document.createElement('button')
+      dot.type = 'button'
+      dot.className = 'carousel-dot'
+      dot.setAttribute('aria-label', String(index + 1))
+      dot.addEventListener('click', () => scrollTo(index))
+      dots.appendChild(dot)
+    })
+  }
+  if (prev) prev.addEventListener('click', () => scrollTo(current() - 1))
+  if (next) next.addEventListener('click', () => scrollTo(current() + 1))
+  track.addEventListener('scroll', () => {
+    if (frame) return
+    frame = requestAnimationFrame(() => {
+      frame = 0
+      update()
+    })
+  }, { passive: true })
+  window.addEventListener('resize', update)
+  update()
+}
+
 function setupCursorGlow () {
   if (!window.matchMedia('(pointer: fine)').matches) return
   const glow = document.getElementById('cursor-glow')
@@ -386,7 +459,7 @@ function setupCurtain () {
 
 function setupReveal () {
   if (reduceMotion || !('IntersectionObserver' in window)) return
-  const targets = document.querySelectorAll('.section h2, .section-lead, .card, .shot, .char-demo, .sc-demo, .versions')
+  const targets = document.querySelectorAll('.section h2, .section-lead, .card, .shot, .char-demo, .sc-demo, .versions, .carousel')
   if (!targets.length) return
   const observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {
@@ -525,6 +598,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setupReveal()
   setupParallax()
   setupScenery()
+  setupCarousel()
   setupCursorGlow()
   setupCurtain()
   const replay = document.getElementById('just-monika')
