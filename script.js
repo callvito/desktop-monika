@@ -2,13 +2,12 @@ const translations = {
   ru: {
     'nav.features': 'Возможности',
     'nav.gallery': 'Скриншоты',
-    'nav.install': 'Установка',
     'nav.download': 'Скачать',
     'hero.eyebrow': 'Персональный AI-компаньон',
     'hero.title': 'Моника живёт на рабочем столе',
     'hero.lead': 'Прозрачное окно поверх всех, эмоции, память о тебе и управление компьютером. Четыре персонажа в стиле Doki Doki Literature Club, но с настоящей моделью внутри.',
     'hero.cta': 'Скачать для Windows',
-    'hero.install': 'Как установить',
+    'hero.gallery': 'Скриншоты',
     'hero.note': 'ZIP · около 160 МБ · Windows 10/11 · нужен свой API-ключ',
     'hero.demo.name': 'Моника',
     'hero.demo.hint': 'клик по кнопке — следующая реплика',
@@ -57,26 +56,17 @@ const translations = {
     'gallery.settings': 'Настройки: разделы по подключению, характеру, комнате и памяти',
     'versions.title': 'Старые версии',
     'versions.note': 'Каждый выпуск — отдельный архив. Свежая версия всегда по кнопке «Скачать».',
-    'install.title': 'Установка',
-    'i1.t': 'Node.js 18+',
-    'i1.d': 'Проверь: <code>node --version</code>',
-    'i2.t': 'Зависимости',
-    'i3.t': 'Запуск',
-    'i3.d': 'Двойной клик <code>start.vbs</code> — тихо, без консоли.',
-    'i4.t': 'API-ключ',
-    'i4.d': '⚙ → провайдер (OpenCode Go, DeepSeek, Ollama) → ключ → «Сохранить».',
     'foot.note': 'Фан-проект. Doki Doki Literature Club и спрайты — собственность Team Salvato. Только личное некоммерческое использование.'
   },
   en: {
     'nav.features': 'Features',
     'nav.gallery': 'Screenshots',
-    'nav.install': 'Install',
     'nav.download': 'Download',
     'hero.eyebrow': 'Personal AI companion',
     'hero.title': 'Monika lives on your desktop',
     'hero.lead': 'A transparent always-on-top window, emotions, memory about you and control over your computer. Four Doki Doki Literature Club characters, with a real model inside.',
     'hero.cta': 'Download for Windows',
-    'hero.install': 'How to install',
+    'hero.gallery': 'Screenshots',
     'hero.note': 'ZIP · about 160 MB · Windows 10/11 · bring your own API key',
     'hero.demo.name': 'Monika',
     'hero.demo.hint': 'click the button for the next line',
@@ -125,14 +115,6 @@ const translations = {
     'gallery.settings': 'Settings: sections for connection, character, room and memory',
     'versions.title': 'Old versions',
     'versions.note': 'Every release is a separate archive. The latest one is always behind the Download button.',
-    'install.title': 'Install',
-    'i1.t': 'Node.js 18+',
-    'i1.d': 'Check: <code>node --version</code>',
-    'i2.t': 'Dependencies',
-    'i3.t': 'Launch',
-    'i3.d': 'Double-click <code>start.vbs</code> — silent, no console.',
-    'i4.t': 'API key',
-    'i4.d': '⚙ → provider (OpenCode Go, DeepSeek, Ollama) → key → Save.',
     'foot.note': 'Fan project. Doki Doki Literature Club and its sprites belong to Team Salvato. Personal non-commercial use only.'
   }
 }
@@ -268,7 +250,25 @@ function renderDemos () {
   renderScenario(false)
 }
 
-const htmlKeys = new Set(['i1.d', 'i3.d', 'i4.d'])
+function setupReveal () {
+  if (reduceMotion || !('IntersectionObserver' in window)) return
+  const targets = document.querySelectorAll('.section h2, .section-lead, .card, .shot, .char-demo, .sc-demo, .versions')
+  if (!targets.length) return
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue
+      entry.target.classList.add('is-visible')
+      observer.unobserve(entry.target)
+    }
+  }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' })
+  targets.forEach((el) => {
+    el.classList.add('reveal')
+    const siblings = Array.from(el.parentElement.children).filter((node) => node.classList && (node.classList.contains('card') || node.classList.contains('shot')))
+    const order = siblings.length ? Math.max(0, siblings.indexOf(el)) : 0
+    el.style.transitionDelay = Math.min(order, 6) * 60 + 'ms'
+    observer.observe(el)
+  })
+}
 
 function apply (lang) {
   const dict = translations[lang] || translations.ru
@@ -277,8 +277,7 @@ function apply (lang) {
     const key = node.getAttribute('data-i18n')
     const value = dict[key]
     if (!value) return
-    if (htmlKeys.has(key)) node.innerHTML = value
-    else node.textContent = value
+    node.textContent = value
   })
   document.querySelectorAll('[data-i18n-aria]').forEach((node) => {
     const value = dict[node.getAttribute('data-i18n-aria')]
@@ -325,6 +324,7 @@ document.addEventListener('DOMContentLoaded', () => {
   })
 
   apply(lang)
+  setupReveal()
   const button = document.getElementById('lang')
   if (button) {
     button.addEventListener('click', () => {

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Monika Assistant — AI-компаньон на рабочем столе</title>
 <meta name="description" content="AI-компаньон в стиле Doki Doki Literature Club: четыре персонажа, прозрачное окно, эмоции, память, комната клуба, хоррор-сцены, зрение экрана и управление компьютером.">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <link rel="icon" href="img/solo.png">
 </head>
 <body>
@@ -17,7 +17,6 @@
   <nav class="top-nav">
     <a href="#features" data-i18n="nav.features">Возможности</a>
     <a href="#gallery" data-i18n="nav.gallery">Скриншоты</a>
-    <a href="#install" data-i18n="nav.install">Установка</a>
     <a href="https://github.com/callvito/desktop-monika/releases/latest" target="_blank" rel="noopener" data-i18n="nav.download">Скачать</a>
     <a href="https://github.com/callvito/desktop-monika" target="_blank" rel="noopener">GitHub</a>
     <button id="lang" class="lang" type="button" aria-label="Switch language">EN</button>
@@ -32,7 +31,7 @@
       <p class="lead" data-i18n="hero.lead">Прозрачное окно поверх всех, эмоции, память о тебе и управление компьютером. Четыре персонажа в стиле Doki Doki Literature Club, но с настоящей моделью внутри.</p>
       <div class="cta">
         <a class="btn primary" href="https://github.com/callvito/desktop-monika/releases/latest/download/Monika-Portable.zip" data-i18n="hero.cta">Скачать для Windows</a>
-        <a class="btn ghost" href="#install" data-i18n="hero.install">Как установить</a>
+        <a class="btn ghost" href="#gallery" data-i18n="hero.gallery">Скриншоты</a>
       </div>
       <p class="note" data-i18n="hero.note">ZIP · около 160 МБ · Windows 10/11 · нужен свой API-ключ</p>
       <ul class="badges">
@@ -154,15 +153,15 @@
     <h2 data-i18n="gallery.title">Скриншоты</h2>
     <div class="gallery">
       <figure class="shot">
-        <img src="img/solo.png" alt="Monika on the desktop" width="420" height="760" loading="lazy">
+        <img src="img/solo.png" alt="Monika on the desktop" width="420" height="742" loading="lazy">
         <figcaption data-i18n="gallery.solo">Окно на рабочем столе: спрайт, диалог, виджеты</figcaption>
       </figure>
       <figure class="shot">
-        <img src="img/room.png" alt="Club room" width="960" height="516" loading="lazy">
+        <img src="img/room.png" alt="Club room" width="960" height="540" loading="lazy">
         <figcaption data-i18n="gallery.room">Комната клуба на весь экран: фон, девушка, диалог</figcaption>
       </figure>
       <figure class="shot">
-        <img src="img/settings.png" alt="Settings" width="420" height="760" loading="lazy">
+        <img src="img/settings.png" alt="Settings" width="420" height="742" loading="lazy">
         <figcaption data-i18n="gallery.settings">Настройки: разделы по подключению, характеру, комнате и памяти</figcaption>
       </figure>
     </div>
@@ -173,56 +172,33 @@
     <h2 data-i18n="versions.title">Старые версии</h2>
     <p class="note" data-i18n="versions.note">Каждый выпуск — отдельный архив. Свежая версия всегда по кнопке «Скачать».</p>
     <ul class="versions">
-      <li><a href="https://github.com/callvito/desktop-monika/releases/tag/v1.5.2">v1.5.2</a><span>11.12.2026</span></li>
-      <li><a href="https://github.com/callvito/desktop-monika/releases/tag/v1.5.1">v1.5.1</a><span>11.12.2026</span></li>
-      <li><a href="https://github.com/callvito/desktop-monika/releases/tag/v1.5.0">v1.5.0</a><span>11.12.2026</span></li>
-      <li><a href="https://github.com/callvito/desktop-monika/releases/tag/v1.4.2">v1.4.2</a><span>11.12.2026</span></li>
-      <li><a href="https://github.com/callvito/desktop-monika/releases/tag/v1.4.1">v1.4.1</a><span>11.12.2026</span></li>
-      <li><a href="https://github.com/callvito/desktop-monika/releases/tag/v1.4.0">v1.4.0</a><span>11.12.2026</span></li>
-      <li><a href="https://github.com/callvito/desktop-monika/releases/tag/v1.3.4">v1.3.4</a><span>11.12.2026</span></li>
-      <li><a href="https://github.com/callvito/desktop-monika/releases/tag/v1.3.3">v1.3.3</a><span>11.12.2026</span></li>
-      <li><a href="https://github.com/callvito/desktop-monika/releases/tag/v1.3.2">v1.3.2</a><span>11.12.2026</span></li>
-      <li><a href="https://github.com/callvito/desktop-monika/releases/tag/v1.3.1">v1.3.1</a><span>11.12.2026</span></li>
-      <li><a href="https://github.com/callvito/desktop-monika/releases/tag/v1.3.0">v1.3.0</a><span>11.12.2026</span></li>
-      <li><a href="https://github.com/callvito/desktop-monika/releases/tag/v1.2.2">v1.2.2</a><span>11.12.2026</span></li>
-      <li><a href="https://github.com/callvito/desktop-monika/releases/tag/v1.2.1">v1.2.1</a><span>11.12.2026</span></li>
-      <li><a href="https://github.com/callvito/desktop-monika/releases/tag/v1.2.0">v1.2.0</a><span>11.12.2026</span></li>
-      <li><a href="https://github.com/callvito/desktop-monika/releases/tag/v1.1.10">v1.1.10</a><span>11.12.2026</span></li>
-      <li><a href="https://github.com/callvito/desktop-monika/releases/tag/v1.1.9">v1.1.9</a><span>10.12.2026</span></li>
-      <li><a href="https://github.com/callvito/desktop-monika/releases/tag/v1.1.8">v1.1.8</a><span>10.12.2026</span></li>
-      <li><a href="https://github.com/callvito/desktop-monika/releases/tag/v1.1.7">v1.1.7</a><span>10.12.2026</span></li>
-      <li><a href="https://github.com/callvito/desktop-monika/releases/tag/v1.1.6">v1.1.6</a><span>10.12.2026</span></li>
-      <li><a href="https://github.com/callvito/desktop-monika/releases/tag/v1.1.5">v1.1.5</a><span>10.12.2026</span></li>
-      <li><a href="https://github.com/callvito/desktop-monika/releases/tag/v1.1.4">v1.1.4</a><span>10.12.2026</span></li>
-      <li><a href="https://github.com/callvito/desktop-monika/releases/tag/v1.1.3">v1.1.3</a><span>10.12.2026</span></li>
-      <li><a href="https://github.com/callvito/desktop-monika/releases/tag/v1.1.2">v1.1.2</a><span>10.12.2026</span></li>
-      <li><a href="https://github.com/callvito/desktop-monika/releases/tag/v1.1.1">v1.1.1</a><span>10.12.2026</span></li>
-      <li><a href="https://github.com/callvito/desktop-monika/releases/tag/v1.1.0">v1.1.0</a><span>10.12.2026</span></li>
-      <li><a href="https://github.com/callvito/desktop-monika/releases/tag/v1.0.0">v1.0.0</a><span>10.12.2026</span></li>
+      <li><a href="https://github.com/callvito/desktop-monika/releases/tag/v1.5.2">v1.5.2</a></li>
+      <li><a href="https://github.com/callvito/desktop-monika/releases/tag/v1.5.1">v1.5.1</a></li>
+      <li><a href="https://github.com/callvito/desktop-monika/releases/tag/v1.5.0">v1.5.0</a></li>
+      <li><a href="https://github.com/callvito/desktop-monika/releases/tag/v1.4.2">v1.4.2</a></li>
+      <li><a href="https://github.com/callvito/desktop-monika/releases/tag/v1.4.1">v1.4.1</a></li>
+      <li><a href="https://github.com/callvito/desktop-monika/releases/tag/v1.4.0">v1.4.0</a></li>
+      <li><a href="https://github.com/callvito/desktop-monika/releases/tag/v1.3.4">v1.3.4</a></li>
+      <li><a href="https://github.com/callvito/desktop-monika/releases/tag/v1.3.3">v1.3.3</a></li>
+      <li><a href="https://github.com/callvito/desktop-monika/releases/tag/v1.3.2">v1.3.2</a></li>
+      <li><a href="https://github.com/callvito/desktop-monika/releases/tag/v1.3.1">v1.3.1</a></li>
+      <li><a href="https://github.com/callvito/desktop-monika/releases/tag/v1.3.0">v1.3.0</a></li>
+      <li><a href="https://github.com/callvito/desktop-monika/releases/tag/v1.2.2">v1.2.2</a></li>
+      <li><a href="https://github.com/callvito/desktop-monika/releases/tag/v1.2.1">v1.2.1</a></li>
+      <li><a href="https://github.com/callvito/desktop-monika/releases/tag/v1.2.0">v1.2.0</a></li>
+      <li><a href="https://github.com/callvito/desktop-monika/releases/tag/v1.1.10">v1.1.10</a></li>
+      <li><a href="https://github.com/callvito/desktop-monika/releases/tag/v1.1.9">v1.1.9</a></li>
+      <li><a href="https://github.com/callvito/desktop-monika/releases/tag/v1.1.8">v1.1.8</a></li>
+      <li><a href="https://github.com/callvito/desktop-monika/releases/tag/v1.1.7">v1.1.7</a></li>
+      <li><a href="https://github.com/callvito/desktop-monika/releases/tag/v1.1.6">v1.1.6</a></li>
+      <li><a href="https://github.com/callvito/desktop-monika/releases/tag/v1.1.5">v1.1.5</a></li>
+      <li><a href="https://github.com/callvito/desktop-monika/releases/tag/v1.1.4">v1.1.4</a></li>
+      <li><a href="https://github.com/callvito/desktop-monika/releases/tag/v1.1.3">v1.1.3</a></li>
+      <li><a href="https://github.com/callvito/desktop-monika/releases/tag/v1.1.2">v1.1.2</a></li>
+      <li><a href="https://github.com/callvito/desktop-monika/releases/tag/v1.1.1">v1.1.1</a></li>
+      <li><a href="https://github.com/callvito/desktop-monika/releases/tag/v1.1.0">v1.1.0</a></li>
+      <li><a href="https://github.com/callvito/desktop-monika/releases/tag/v1.0.0">v1.0.0</a></li>
     </ul>
-  </section>
-
-  <section id="install" class="section">
-    <h2 data-i18n="install.title">Установка</h2>
-    <ol class="steps">
-      <li>
-        <h3 data-i18n="i1.t">Node.js 18+</h3>
-        <p data-i18n="i1.d">Проверь: <code>node --version</code></p>
-      </li>
-      <li>
-        <h3 data-i18n="i2.t">Зависимости</h3>
-        <pre><code>cd Monika
-npm install</code></pre>
-      </li>
-      <li>
-        <h3 data-i18n="i3.t">Запуск</h3>
-        <p data-i18n="i3.d">Двойной клик <code>start.vbs</code> — тихо, без консоли.</p>
-      </li>
-      <li>
-        <h3 data-i18n="i4.t">API-ключ</h3>
-        <p data-i18n="i4.d">⚙ → провайдер (OpenCode Go, DeepSeek, Ollama) → ключ → «Сохранить».</p>
-      </li>
-    </ol>
   </section>
 </main>
 
@@ -231,6 +207,6 @@ npm install</code></pre>
   <p><a href="https://github.com/callvito/desktop-monika" target="_blank" rel="noopener">github.com/callvito/desktop-monika</a></p>
 </footer>
 
-<script src="script.js?v=4"></script>
+<script src="script.js?v=5"></script>
 </body>
 </html>
