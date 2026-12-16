@@ -91,7 +91,7 @@
 | Действие | Клавиши |
 |---|---|
 | Спросить | поле внизу, Enter |
-| Показать / скрыть | `Ctrl+Alt+M` (запасной `Ctrl+Alt+Shift+M`) |
+| Показать / скрыть | бинд из ⚙ → Система (`Ctrl+Alt+M` по умолчанию) |
 | Объяснить буфер | `Ctrl+Alt+C` |
 | Остановить клики и ввод | `Ctrl+Alt+X` |
 | Выход | `Ctrl+Alt+Q` или трей |
@@ -99,6 +99,8 @@
 | Погладить | провести мышкой по голове, не чаще раза в 30 секунд |
 | Потыкать | клик по персонажу, не чаще раза в 30 секунд |
 | Перетащить окно | зажать персонажа и тянуть |
+
+При автозапуске окно стартует скрытым в трее. Нажми бинд показа, чтобы открыть его на сохранённом месте; повторное нажатие скрывает окно. Ручной запуск `Monika.exe` открывает окно сразу.
 
 # Настройки
 
@@ -115,7 +117,7 @@
 
 - Приложение раз в сутки проверяет релизы и предлагает новую версию.
 - Вручную: ⚙ → Система → «Проверить обновления».
-- Автозапуск — одна запись `Monika`, без версии в имени.
+- Автозапуск — одна запись `Monika`, без версии в имени; при входе в Windows окно ждёт в трее до нажатия бинда показа.
 - [Старые версии и все релизы](https://callvito.github.io/desktop-monika/#versions)
 
 # Если не работает
@@ -234,7 +236,7 @@ Assets live in `assets/sprites/<girl>/`: `horror.ogg`, `horror-1.webp`, `horror-
 | Action | Keys |
 |---|---|
 | Ask | bottom input, Enter |
-| Show / hide | `Ctrl+Alt+M` (fallback `Ctrl+Alt+Shift+M`) |
+| Show / hide | bind from ⚙ → System (`Ctrl+Alt+M` by default) |
 | Explain clipboard | `Ctrl+Alt+C` |
 | Stop clicks and typing | `Ctrl+Alt+X` |
 | Quit | `Ctrl+Alt+Q` or the tray |
@@ -242,6 +244,8 @@ Assets live in `assets/sprites/<girl>/`: `horror.ogg`, `horror-1.webp`, `horror-
 | Pet | move the mouse over her head, at most once per 30 seconds |
 | Poke | click the character, at most once per 30 seconds |
 | Move the window | hold the character and drag |
+
+On autostart the app starts hidden in the tray. Press the show bind to open the window at its saved position; press again to hide. Launching `Monika.exe` manually shows the window immediately.
 
 ## Settings
 
@@ -258,7 +262,7 @@ Sections in ⚙:
 
 - The app checks releases once a day and offers the new version.
 - Manual check: ⚙ → System → “Check for updates”.
-- Autostart is a single `Monika` entry.
+- Autostart is a single `Monika` entry; at login the window waits in the tray until the show bind is pressed.
 - [Old versions and all releases](https://callvito.github.io/desktop-monika/#versions)
 
 ## Troubleshooting
